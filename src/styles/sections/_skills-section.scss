@@ -1,0 +1,19 @@
+// SkillsSection: la rejilla de paneles. En pantalla ancha el primero empieza abierto (useSkillPanels los va cambiando).
+@use '../abstracts' as *;
+
+@layer components {
+  .skill-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+
+    @include from(md) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @include from(lg) {
+      // El abierto ocupa el doble. `inline-size` permite medir en cqi el ancho del contenido de cada panel
+      grid-template-columns: 50% 25% 25%;
+      container-type: inline-size;
+    }
+  }
+}

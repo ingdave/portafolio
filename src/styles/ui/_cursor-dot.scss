@@ -1,0 +1,43 @@
+// CursorDot: un punto que sigue al ratón con retraso. `difference` lo hace oscuro sobre fondo claro y claro sobre
+// el pie oscuro; por eso usa blanco puro y no un color de la paleta.
+@use '../abstracts' as *;
+
+$invert: #fff;
+
+// Tamaño del punto, centrado sobre la posición del cursor
+@mixin _dot($size) {
+  @include square($size);
+  margin: (-0.5 * $size) 0 0 (-0.5 * $size);
+}
+
+@layer components {
+  .cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: z(cursor);
+    @include _dot(0.9rem);
+    border-radius: 50%;
+    background-color: $invert;
+    mix-blend-mode: difference;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.25s ease,
+      width 0.3s ease,
+      height 0.3s ease,
+      margin 0.3s ease;
+
+    // Sobre un enlace o botón el punto pasa a ser un anillo: no tapa lo que hay debajo
+    &.is-link {
+      @include _dot(2.6rem);
+      background-color: transparent;
+      box-shadow: inset 0 0 0 1.5px $invert;
+    }
+
+    &.is-hidden {
+      opacity: 0 !important;
+    }
+  }
+}

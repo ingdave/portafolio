@@ -4,12 +4,12 @@ import { DESKTOP } from '../lib/media.ts';
 import { useMotionReady } from './useMotionReady.ts';
 
 /**
- * En pantalla ancha las habilidades son paneles en fila: el activo ocupa el doble que los demás y muestra
- * su lista; los otros solo muestran número y título. Se activa un panel con el ratón (hover), con un toque
- * o con el teclado (foco). En pantallas estrechas no hace nada: los paneles se apilan y se ven completos.
+ * En pantalla ancha las habilidades son paneles en fila: el activo ocupa el doble que los demás y despliega
+ * sus tecnologías; los otros solo muestran número y título. Se activa un panel con el ratón (hover), con un
+ * toque o con el teclado (foco). En pantallas estrechas no hace nada: los paneles se ven completos.
  *
- * Marcado que espera dentro de `grid`: `[data-skill-panel]` con un `[data-skill-list]` dentro.
- * La lista de un panel inactivo solo se atenúa (no se oculta con `visibility`), para que siga en el árbol
+ * Marcado que espera dentro de `grid`: `[data-skill-panel]` con un `[data-skill-body]` dentro.
+ * El contenido de un panel inactivo solo se atenúa (no se oculta con `visibility`), para que siga en el árbol
  * de accesibilidad y se pueda alcanzar con Tab: al recibir el foco, el panel se activa.
  * Con `prefers-reduced-motion: reduce` el cambio es instantáneo.
  */
@@ -21,7 +21,7 @@ export function useSkillPanels(grid: RefObject<HTMLElement | null>) {
       if (!root || !ready) return;
 
       const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-skill-panel]'));
-      const lists = panels.map((panel) => panel.querySelector<HTMLElement>('[data-skill-list]'));
+      const bodies = panels.map((panel) => panel.querySelector<HTMLElement>('[data-skill-body]'));
       if (panels.length < 2) return;
 
       // Reparte el ancho: el activo vale 2 partes y cada uno de los demás 1.
@@ -35,8 +35,8 @@ export function useSkillPanels(grid: RefObject<HTMLElement | null>) {
 
         let active = 0;
         gsap.set(root, { gridTemplateColumns: columns[0] });
-        lists.forEach((list, i) => {
-          if (list) gsap.set(list, { opacity: i === 0 ? 1 : 0, y: i === 0 ? 0 : 12, pointerEvents: i === 0 ? 'auto' : 'none' });
+        bodies.forEach((body, i) => {
+          if (body) gsap.set(body, { opacity: i === 0 ? 1 : 0, y: i === 0 ? 0 : 12, pointerEvents: i === 0 ? 'auto' : 'none' });
         });
 
         function activate(index: number) {
@@ -44,10 +44,10 @@ export function useSkillPanels(grid: RefObject<HTMLElement | null>) {
           active = index;
 
           gsap.to(root, { gridTemplateColumns: columns[index], duration: instant ? 0 : 0.7, ease: 'power3.inOut', overwrite: 'auto' });
-          lists.forEach((list, i) => {
-            if (!list) return;
+          bodies.forEach((body, i) => {
+            if (!body) return;
             const on = i === index;
-            gsap.to(list, {
+            gsap.to(body, {
               opacity: on ? 1 : 0,
               y: on ? 0 : 12,
               pointerEvents: on ? 'auto' : 'none',
@@ -76,8 +76,8 @@ export function useSkillPanels(grid: RefObject<HTMLElement | null>) {
 
         return () => {
           for (const remove of removers) remove();
-          gsap.killTweensOf([root, ...lists]);
-          gsap.set([root, ...lists], { clearProps: 'gridTemplateColumns,opacity,transform,pointerEvents' });
+          gsap.killTweensOf([root, ...bodies]);
+          gsap.set([root, ...bodies], { clearProps: 'gridTemplateColumns,opacity,transform,pointerEvents' });
         };
       });
     },

@@ -1,0 +1,11 @@
+// Aviso de index.html para quien tiene JavaScript desactivado.
+@layer components {
+  .noscript-message {
+    padding: 2rem;
+    text-align: center;
+
+    a {
+      text-decoration: underline;
+    }
+  }
+}

@@ -1,0 +1,26 @@
+// Estilos del documento entero.
+@use '../abstracts' as *;
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    color: token(ink);
+    background-color: token(paper);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  // Texto seleccionado (al copiar): fondo gris azulado y texto oscuro, también sobre las zonas oscuras
+  ::selection {
+    background-color: token(selection);
+    color: token(ink);
+  }
+
+  // El anillo de foco usa --focus: oscuro por defecto y claro dentro de las zonas oscuras
+  :focus-visible {
+    outline: 2px solid var(--focus, token(ink));
+    outline-offset: 3px;
+  }
+}

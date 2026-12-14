@@ -1,0 +1,27 @@
+// SiteHeader: la marca de la esquina (ícono de registrado y nombre) y, a su lado, el botón del modo oscuro.
+@use '../abstracts' as *;
+
+@layer components {
+  .brand {
+    position: absolute;
+    top: 1.75rem;
+    left: var(--edge);
+    z-index: z(wordmark);
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    height: 2.6rem;
+  }
+
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    height: 2.6rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: token(ink);
+    text-decoration: none;
+  }
+}

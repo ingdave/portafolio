@@ -11,11 +11,14 @@ const WHEEL_END = 'M13 21V23';
 const CHEVRON_DIM = 0.3;
 /** Altura del brinco, en píxeles. */
 const HOP = 16;
+/** Cuánto se estira la muesca en lo alto del brinco, para que el dibujo no se salga de ella. */
+const NOTCH_STRETCH = 1.2;
 
 /**
  * Señal de scroll del hero (el elemento con `data-scroll-cue` dentro de `scope`): entra con un fundido cuando
  * termina la pantalla de carga y, en bucle, hace tres cosas en orden: el dibujo entero brinca y rebota al
- * caer (se estira al subir y se aplasta al aterrizar), la rueda del ratón se estira hacia abajo y se encoge
+ * caer (se estira al subir y se aplasta al aterrizar) junto con la muesca del fondo (`data-cue-notch`), la rueda
+ * del ratón se estira hacia abajo y se encoge
  * (un morph de GSAP entre tres formas) y las dos flechas se encienden una tras otra apuntando hacia abajo.
  * El bucle se pausa cuando la señal sale de la pantalla. Con `prefers-reduced-motion: reduce` queda quieta y visible.
  *
@@ -29,7 +32,8 @@ export function useScrollCue(scope: RefObject<HTMLElement | null>, ready: boolea
       const cue = scope.current?.querySelector<HTMLElement>('[data-scroll-cue]');
       const icon = cue?.querySelector<SVGSVGElement>('svg');
       const wheel = cue?.querySelector<SVGPathElement>('[data-cue-wheel]');
-      if (!cue || !icon || !wheel || !ready || !motionReady) return;
+      const notch = scope.current?.querySelector<HTMLElement>('[data-cue-notch]');
+      if (!cue || !icon || !wheel || !notch || !ready || !motionReady) return;
       // En el marcado la flecha de abajo va primero; la lista se invierte para que se enciendan de arriba hacia abajo.
       const chevrons = gsap.utils.toArray<SVGPathElement>('[data-cue-chevron]', cue).reverse();
 
@@ -47,11 +51,18 @@ export function useScrollCue(scope: RefObject<HTMLElement | null>, ready: boolea
           loop = gsap.timeline({ repeat: -1, repeatDelay: 0.7, delay: 1.2 });
           loop
             // 1. El brinco: el dibujo se estira al subir, cae con rebotes (`bounce.out`) y se aplasta al aterrizar.
-            .to(icon, { y: -HOP, scaleY: 1.08, scaleX: 0.94, duration: 0.24, ease: 'power2.out' }, 0)
+            // La muesca nace del borde y no puede despegarse: sube estirándose, con el mismo rebote.
+            .to(icon, { y: -HOP, scaleY: 1.08, duration: 0.24, ease: 'power2.out' }, 0)
+            .to(notch, { scaleY: NOTCH_STRETCH, duration: 0.24, ease: 'power2.out' }, 0)
+            .to([icon, notch], { scaleX: 0.94, duration: 0.24, ease: 'power2.out' }, 0)
             .to(icon, { y: 0, duration: 0.7, ease: 'bounce.out' }, 0.24)
-            .to(icon, { scaleY: 1, scaleX: 1, duration: 0.2, ease: 'power1.in' }, 0.24)
-            .to(icon, { scaleY: 0.9, scaleX: 1.08, duration: 0.07, ease: 'power1.out' }, 0.45)
-            .to(icon, { scaleY: 1, scaleX: 1, duration: 0.5, ease: 'elastic.out(1, 0.4)' }, 0.52)
+            .to(notch, { scaleY: 1, duration: 0.7, ease: 'bounce.out' }, 0.24)
+            .to(icon, { scaleY: 1, duration: 0.2, ease: 'power1.in' }, 0.24)
+            .to([icon, notch], { scaleX: 1, duration: 0.2, ease: 'power1.in' }, 0.24)
+            .to(icon, { scaleY: 0.9, duration: 0.07, ease: 'power1.out' }, 0.45)
+            .to([icon, notch], { scaleX: 1.08, duration: 0.07, ease: 'power1.out' }, 0.45)
+            .to(icon, { scaleY: 1, duration: 0.5, ease: 'elastic.out(1, 0.4)' }, 0.52)
+            .to([icon, notch], { scaleX: 1, duration: 0.5, ease: 'elastic.out(1, 0.4)' }, 0.52)
             // 2. La rueda: la cabeza baja y se estira...
             .to(wheel, { morphSVG: WHEEL_STRETCH, duration: 0.55, ease: 'power2.out' }, 0.7)
             // ...y la cola la alcanza mientras se apaga.
@@ -81,10 +92,10 @@ export function useScrollCue(scope: RefObject<HTMLElement | null>, ready: boolea
           cancelled = true;
           visibility?.kill();
           loop?.kill();
-          gsap.killTweensOf([cue, icon, wheel, ...chevrons]);
+          gsap.killTweensOf([cue, icon, notch, wheel, ...chevrons]);
           // Lo que escribió el morph, el brinco y la entrada: vuelve el dibujo original (visible y quieto).
           wheel.setAttribute('d', WHEEL_REST);
-          gsap.set([cue, icon, wheel, ...chevrons], { clearProps: 'opacity,transform' });
+          gsap.set([cue, icon, notch, wheel, ...chevrons], { clearProps: 'opacity,transform' });
         };
       });
     },

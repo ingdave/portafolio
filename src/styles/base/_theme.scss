@@ -1,0 +1,6 @@
+// Lo del modo oscuro que no es de un componente. Los colores están en base/_root.
+
+// Los logos negros (`data-mono`) se invierten para que no desaparezcan sobre el fondo oscuro
+:root[data-theme='dark'] img[data-mono] {
+  --icon-invert: 1;
+}

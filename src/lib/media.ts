@@ -11,6 +11,6 @@ export const DESKTOP = '(min-width: 992px)';
 
 /**
  * Efectos que dependen del ratón: movimiento permitido, puntero preciso y pantalla ancha.
- * La regla de `.project-thumb` en globals.css repite esta misma condición: si cambias una, cambia la otra.
+ * El mixin `pointer-effects` de styles/abstracts/_mixins.scss repite esta misma condición: si cambias una, cambia la otra.
  */
 export const POINTER_EFFECTS = `${MOTION_OK} and ${FINE_POINTER} and ${DESKTOP}`;

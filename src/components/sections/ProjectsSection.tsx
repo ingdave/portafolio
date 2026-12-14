@@ -26,7 +26,7 @@ export function ProjectsSection() {
 
         <div className="empty-state" data-reveal>
           <h3 className="type-label">Muestras de código</h3>
-          <p className="type-body mt-2">Aquí irán fragmentos de código representativos, con una explicación breve de cada decisión.</p>
+          <p className="type-body empty-state-text">Aquí irán fragmentos de código representativos, con una explicación breve de cada decisión.</p>
         </div>
       </div>
 

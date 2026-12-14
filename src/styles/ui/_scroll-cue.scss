@@ -1,0 +1,34 @@
+// ScrollCue: centrada abajo, dentro de una muesca en el borde del hero; el área clicable (44 × 72 px) es mayor que
+// el dibujo (25 × 59). Con movimiento permitido la señal nace invisible y useScrollCue la hace aparecer cuando
+// termina la pantalla de carga; la muesca se ve desde el principio y brinca con ella.
+@use '../abstracts' as *;
+
+@layer components {
+  // La muesca es un trozo del color de la página que muerde el borde del hero
+  .scroll-notch {
+    @include notch(token(paper));
+  }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 0.5rem;
+    left: 0;
+    right: 0;
+    @include grid-center;
+    width: 2.75rem;
+    height: 4.5rem;
+    margin-inline: auto;
+    color: token(ink);
+
+    svg {
+      display: block;
+      width: 25px;
+      height: 59px;
+      overflow: visible;
+    }
+
+    @include motion-ok {
+      opacity: 0;
+    }
+  }
+}

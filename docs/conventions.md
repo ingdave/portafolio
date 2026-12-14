@@ -23,13 +23,13 @@
 │   │   ├── skills/          # SkillPanel, TechModal
 │   │   ├── projects/        # ProjectRow
 │   │   └── ui/              # piezas sueltas: Typewriter, PhaseRotator, BackToTop, ExternalLink, CursorDot
-│   ├── hooks/               # un hook por efecto (useHeroTitle, useReveal, useSkillPanels…), useScrollSpy, useMotionReady
+│   ├── hooks/               # un hook por efecto (useHeroTitle, useReveal, useParallax…), useScrollSpy, useMotionReady
 │   ├── lib/                 # gsap.ts (registro único de GSAP), media.ts (condiciones), shapes.ts (formas orgánicas), intro.ts, magneticLetters.ts, magneticButtons.ts
 │   ├── content/             # navigation, about, roles, social, skills, projects (datos tipados)
 │   ├── assets/              # imágenes (WebP) y fuentes: Vite las procesa
-│   └── styles/globals.css   # @theme (tokens) + capas base/components
+│   └── styles/              # SCSS: main.scss + abstracts, base, shared y un parcial por componente
 ├── index.html
-├── vite.config.ts           # React, Tailwind y la precarga de fuentes
+├── vite.config.ts           # React y la precarga de fuentes
 └── tsconfig*.json           # app (src) y node (vite.config.ts)
 ```
 
@@ -41,13 +41,13 @@
 
 | Qué | Formato | Ejemplo |
 |---|---|---|
-| Archivos que no son componentes ni hooks (`content/`, CSS) | kebab-case | `navigation.ts`, `globals.css` |
+| Archivos que no son componentes ni hooks (`content/`, SCSS) | kebab-case; los parciales SCSS empiezan con `_` | `navigation.ts`, `_morph-menu.scss` |
 | Funciones y variables | camelCase | `getTechnology` |
 | Constantes de módulo | UPPER_SNAKE | `ABOUT` |
 | Componentes y hooks (React) | PascalCase / `use…` | `ProjectRow.tsx`, `useScrollSpy.ts` |
 | Clases CSS propias | kebab-case, por rol | `.btn`, `.menu-link`, `.skill-panel` |
-| Atributos que enganchan CSS o un hook con el marcado | `data-*` | `data-reveal`, `data-magnetic`, `data-skill-panel`, `data-project-row` |
-| Imágenes en `src/assets/` | kebab-case, sin espacios ni mayúsculas, el ícono con el nombre de su tecnología | `cluck-sys-logo.webp`, `vscode.webp` |
+| Atributos que enganchan CSS o un hook con el marcado | `data-*` | `data-reveal`, `data-magnetic`, `data-project-row` |
+| Imágenes en `src/assets/` | kebab-case, sin espacios ni mayúsculas, el ícono con el nombre de su tecnología | `cluck-sys-logo.webp`, `laravel.svg` |
 
 ## HTML
 
@@ -66,14 +66,26 @@
 - **Medidas:** `width` y `height` en el `<img>`, con la proporción real, para que la página no salte al cargar. Las imágenes bajo el pliegue llevan `loading="lazy"`.
 - **La foto de la pantalla de carga es el LCP de la primera visita:** entra quieta y a su tamaño final (si creciera o se moviera, el navegador contaría como LCP el instante en que termina de asentarse) y no se precarga (se probó y no mejora el LCP medido). Vite deja todas las imágenes como archivos (`assetsInlineLimit: 0`): no se meten en el JavaScript.
 
-## CSS / Tailwind
+## Estilos (SCSS)
 
-- Colores, radios y fuentes **solo** vía tokens (`bg-paper`, `text-ink`, `var(--color-…)`). Un `#hex` fuera de `@theme` es un error de revisión. Excepciones: `<meta name="theme-color">` del HTML, que no admite `var()` y debe coincidir con `--color-paper`, y el blanco puro (`#fff`) del punto del cursor, que solo existe para que `mix-blend-mode: difference` lo invierta.
-- Orden de preferencia: utilidades de Tailwind en el HTML → clase en `@layer components` cuando el patrón se repite 3+ veces → nunca CSS suelto fuera de capas.
-- Estados con atributos accesibles cuando existen: `[aria-current]`, `[aria-expanded]`, `[disabled]`. Clases de estado (`.active`) solo si no hay un atributo ARIA o nativo equivalente: el modal usa `dialog[open]`.
-- Mobile-first: estilos base para móvil, `md:` / `lg:` para ampliar.
-- El reset de Tailwind (`preflight`) pone `margin: 0` a todos los elementos, también al `<dialog>`: un diálogo modal necesita `margin: auto` para quedar centrado (ver `.modal-dialog`).
-- No usar `!important`. Única excepción: el reset de `prefers-reduced-motion` al final de `globals.css`, que debe ganarle a cualquier animación.
+Todo vive en `src/styles/`. [`main.scss`](../src/styles/main.scss) es el único punto de entrada y el índice: su orden es el orden de la cascada.
+
+| Carpeta | Qué va |
+|---|---|
+| `abstracts/` | Lo reutilizable, sin CSS propio: valores (`_tokens`), `_functions` y `_mixins` |
+| `base/` | El documento: orden de capas, fuentes, custom properties, reset, barra de desplazamiento, scroll suave, movimiento reducido |
+| `shared/` | Piezas que usan varios componentes: escala tipográfica, ancho de página, botón, utilidades |
+| `layout/`, `sections/`, `skills/`, `projects/`, `ui/` | Un parcial por componente, con su mismo nombre y en la misma carpeta que en `src/components/` |
+
+- **Componente nuevo:** crea su parcial (`ui/_mi-pieza.scss`), empieza con `@use '../abstracts' as *;`, envuelve las reglas en `@layer components` y agrégalo a `main.scss`.
+- **Reutiliza antes de escribir:** colores con `token()`, `fade()` y `blend()`; cortes con `from()` y `below()`; condiciones con `motion-ok`, `fine-pointer` y `pointer-effects`; cajas y texto con `fill`, `cover`, `square`, `grid-center`, `flex-center`, `hairline`, `text`, `button-reset`. Un patrón que aparece 3 veces se vuelve mixin.
+- Colores, radios y fuentes salen **solo** de `abstracts/_tokens.scss`. Un `#hex` fuera de ese archivo es un error de revisión. Excepciones: `<meta name="theme-color">` del HTML, que no admite `var()` y debe coincidir con el `paper` claro (al cambiar de tema lo actualiza `lib/theme.ts`), y el blanco puro del punto del cursor, que solo existe para que `mix-blend-mode: difference` lo invierta.
+- **Clases por rol**, no utilidades en el marcado. La única utilidad es `.sr-only`.
+- Anida solo estados y descendientes (`&:hover`, `&.is-open`, `img`). No armes nombres con `&-sufijo`: la clase completa tiene que poder buscarse.
+- Estados con atributos accesibles cuando existen: `[aria-current]`, `[aria-expanded]`, `[disabled]`. Clases de estado solo si no hay un atributo ARIA o nativo equivalente: el modal usa `dialog[open]`.
+- Mobile-first: estilos base para móvil, `from(md)` y `from(lg)` para ampliar.
+- El reset pone `margin: 0` a todos los elementos, también al `<dialog>`: un diálogo modal necesita `margin: auto` para quedar centrado (ver `skills/_tech-modal.scss`).
+- No usar `!important`. Excepciones: el reset de `prefers-reduced-motion`, las reglas que pide Lenis y `.cursor-dot.is-hidden`, que debe ganarle al estilo en línea.
 - Prohibido `@import url(...)` a orígenes externos (Google Fonts, CDN): las fuentes son locales con `@font-face` (ver [design-system.md](design-system.md#autoalojamiento-regla)).
 
 ## JavaScript

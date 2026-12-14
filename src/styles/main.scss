@@ -1,0 +1,42 @@
+// Punto de entrada y mapa de los estilos. El orden de esta lista es el orden de la cascada.
+// Los parciales no se importan entre sí: cada uno pide a `abstracts` lo que reutiliza.
+
+// Base del documento
+@use 'base/layers';
+@use 'base/fonts';
+@use 'base/root';
+@use 'base/theme';
+@use 'base/reset';
+@use 'base/global';
+@use 'base/scrollbar';
+@use 'base/smooth-scroll';
+
+// Piezas que usan varios componentes
+@use 'shared/typography';
+@use 'shared/page';
+@use 'shared/button';
+@use 'shared/noscript';
+
+// Un parcial por componente, en las mismas carpetas que src/components
+@use 'layout/site-header';
+@use 'ui/brand-name';
+@use 'layout/morph-menu';
+@use 'ui/theme-toggle';
+@use 'sections/about-hero';
+@use 'ui/typewriter';
+@use 'ui/scroll-cue';
+@use 'ui/phase-rotator';
+@use 'sections/about-intro';
+@use 'sections/skills-section';
+@use 'skills/skill-panel';
+@use 'sections/projects-section';
+@use 'projects/project-row';
+@use 'ui/back-to-top';
+@use 'layout/site-footer';
+@use 'ui/cursor-dot';
+@use 'layout/intro-loader';
+@use 'skills/tech-modal';
+
+// Al final: lo que debe ganar siempre
+@use 'shared/utilities';
+@use 'base/motion';

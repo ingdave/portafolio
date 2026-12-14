@@ -1,0 +1,26 @@
+// Typewriter: la tercera línea del título. El rol se escribe solo, con la misma letra que el resto. Si el rol
+// entero no cabe (`--role-em` = su ancho en em), la letra se reduce lo justo; el alto de la línea no cambia, así
+// que el título no se mueve. El texto va en línea para que la base quede siempre a la misma altura.
+@layer components {
+  .hero-type-line {
+    position: relative;
+    height: 1.2em;
+    white-space: nowrap;
+    container-type: inline-size;
+  }
+
+  // Solo se recorta a lo ancho: el medidor invisible puede ser más ancho que la pantalla
+  .hero-title.is-settled .hero-type-line {
+    overflow: clip visible;
+  }
+
+  .hero-type {
+    font-size: min(1em, calc(100cqw / (var(--role-em, 1) + 0.05)));
+    transition: font-size 0.4s ease;
+  }
+
+  .hero-type-sizer {
+    position: absolute;
+    visibility: hidden;
+  }
+}

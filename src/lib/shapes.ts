@@ -15,7 +15,7 @@ export function shape(h: readonly [number, number, number, number], v: readonly 
  *  - Arriba los radios bajan de 50 %: ahí el fondo de la foto es liso y los rincones se rellenan sin costuras.
  *  - Abajo no bajan de 50 %: el borde lo marca la forma y no el círculo de la foto (que cortaría la camisa).
  *  - En cada lado, los dos radios suman 100 % o menos (si sumaran más, el navegador los reduciría solo).
- * La forma A es la misma que ponen `.portrait-shape` y `.loader-card` en globals.css: si cambias una, cambia la otra.
+ * La forma A es la misma que `$organic-shape` de styles/abstracts/_tokens.scss: si cambias una, cambia la otra.
  */
 export const SHAPE_A = shape([30, 42, 50, 50], [32, 36, 60, 60]);
 export const SHAPE_B = shape([42, 30, 50, 50], [38, 28, 60, 56]);

@@ -1,0 +1,73 @@
+// AboutSection, primera parte: el título ocupa casi toda la pantalla y sus líneas van escalonadas.
+@use '../abstracts' as *;
+
+// Lo que ocupa el hero: el resto de la pantalla queda como franja del color de la página
+$hero-height: 96svh;
+
+@layer components {
+  .hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: $hero-height;
+    padding-block: 7rem 11rem;
+    background-color: token(canvas);
+    // Esquinas inferiores redondeadas: el hero blanco «se apoya» sobre el fondo de la página
+    border-radius: 0 0 radius(section) radius(section);
+
+    @include from(md) {
+      padding-bottom: 6.5rem;
+    }
+  }
+
+  .hero-title,
+  .hero-lines,
+  .hero-rise {
+    display: block;
+  }
+
+  .hero-line {
+    display: block;
+    overflow: clip;
+    padding-block: 0.06em;
+  }
+
+  .hero-title {
+    // Sustituye el tamaño de `.type-display` para que las tres líneas quepan en la portada: a lo alto (tres líneas
+    // de 1,2em en el alto del hero menos el relleno) y a lo ancho (con más de 9,25rem, «de Software &» salta).
+    font-size: clamp(3.25rem, min(9.7vw, ($hero-height - 13.5rem) / 3.6), 9.25rem);
+
+    &.is-settled .hero-line {
+      overflow: visible;
+    }
+
+    .char {
+      @include split-char(50% 100%);
+    }
+  }
+
+  .hero-cta {
+    position: absolute;
+    bottom: 7rem; // en móvil va por encima de la muesca, que si no la tocaría
+    left: var(--edge);
+  }
+
+  @include from(md) {
+    .hero-cta {
+      bottom: 3rem;
+    }
+
+    .hero-line:nth-child(1) {
+      padding-left: 4%;
+    }
+
+    .hero-line:nth-child(2) {
+      padding-left: 26%;
+    }
+
+    .hero-line:nth-child(3) {
+      padding-left: 14%;
+    }
+  }
+}

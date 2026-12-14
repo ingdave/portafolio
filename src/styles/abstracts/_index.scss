@@ -1,0 +1,4 @@
+// Puerta única: cada parcial hace `@use '../abstracts' as *;`
+@forward 'tokens';
+@forward 'functions';
+@forward 'mixins';

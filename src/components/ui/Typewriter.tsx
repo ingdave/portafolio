@@ -28,7 +28,7 @@ interface TypewriterProps {
  * Rota los roles escribiéndolos y borrándolos. El primero es el valor inicial,
  * así que el texto se lee aunque la animación no corra, y con
  * `prefers-reduced-motion` (o con un solo rol) se queda quieto en ese primero.
- * Hereda la letra de donde se ponga; va dentro de `.hero-type-line` (globals.css).
+ * Hereda la letra de donde se ponga; va dentro de `.hero-type-line` (styles/ui/_typewriter.scss).
  */
 export function Typewriter({ roles, start }: TypewriterProps) {
   const reducedMotion = usePrefersReducedMotion();

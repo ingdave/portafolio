@@ -2,3 +2,7 @@ node_modules
 dist
 .DS_Store
 *.local
+
+# Skills de agentes (se instalan con `pnpm dlx skills add`)
+.claude/skills/
+skills-lock.json

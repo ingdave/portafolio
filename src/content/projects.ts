@@ -1,4 +1,5 @@
 import cluckSysLogo from '../assets/projects/cluck-sys-logo.webp';
+import documapperLogo from '../assets/projects/documapper-logo.webp';
 import encryptMasterLogo from '../assets/projects/encrypt-master-logo.webp';
 import ghostNumberLogo from '../assets/projects/ghost-number-logo.webp';
 import type { TechId } from './skills.ts';
@@ -18,6 +19,14 @@ export interface Project {
 
 /** Para agregar un proyecto basta sumar un objeto aquí. */
 export const PROJECTS: readonly Project[] = [
+  {
+    id: 'documapper',
+    name: 'DocuMapper',
+    kind: 'Generador de documentos',
+    url: 'https://documapper.onrender.com/',
+    logo: { src: documapperLogo, width: 256, height: 168 },
+    technologies: ['html5', 'css3', 'js', 'bootstrap', 'nodejs'],
+  },
   {
     id: 'cluck-sys',
     name: 'CluckSys',

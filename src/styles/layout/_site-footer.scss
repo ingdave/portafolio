@@ -1,0 +1,90 @@
+// SiteFooter: invitación, dos columnas de enlaces, el nombre enorme y la línea de derechos.
+@use '../abstracts' as *;
+
+// Filete tenue sobre el fondo oscuro
+$rule: fade(canvas, 22%);
+
+@layer components {
+  .site-footer {
+    --focus: #{token(canvas)};
+    position: relative;
+    overflow: hidden;
+    background-color: token(ink);
+    color: token(canvas);
+    // Esquinas superiores redondeadas, a juego con las inferiores del hero
+    border-radius: radius(section) radius(section) 0 0;
+  }
+
+  .footer-top {
+    padding-block: clamp(5rem, 9vw, 8rem) 3rem;
+  }
+
+  .footer-cta-text {
+    max-width: 48rem;
+    @include text(clamp(2.25rem, 5vw, 4rem), 1.1, -0.02em);
+    color: token(on-ink-muted);
+  }
+
+  .footer-cta-button {
+    margin-top: 2.25rem;
+  }
+
+  .footer-columns {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: 3.5rem;
+    @include hairline(top, $rule);
+
+    @include from(md) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    h3 {
+      @include text(clamp(1.5rem, 2.4vw, 2rem), $tracking: -0.02em);
+      margin-bottom: 0.75rem;
+    }
+
+    ul {
+      display: grid;
+      gap: 0.35rem;
+    }
+  }
+
+  .footer-link {
+    color: token(canvas);
+    text-decoration: none;
+    font-weight: 500;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+    }
+  }
+
+  // Lo que todavía no tiene enlace (el currículum)
+  .footer-pending {
+    font-weight: 500;
+  }
+
+  // El nombre ocupa justo el ancho de su contenedor, sea cual sea la pantalla: el tamaño sale de ese ancho (cqw)
+  // dividido entre lo que mide el texto en em (5,2203 para «David Tejada.» con Inter Tight 400; 5,27 deja un 1 %
+  // de aire). Si cambian el texto o la fuente, hay que volver a medirlo.
+  .footer-giant-wrap {
+    container-type: inline-size;
+  }
+
+  .footer-giant {
+    display: block;
+    white-space: nowrap;
+    @include text(calc(100cqw / 5.27), 1.12, -0.04em);
+    user-select: none;
+  }
+
+  .footer-legal {
+    margin-top: 1.5rem;
+    padding-block: 1.5rem 2rem;
+    @include hairline(top, $rule);
+    @include text(0.8125rem, 1.4);
+    color: token(on-ink-muted);
+  }
+}

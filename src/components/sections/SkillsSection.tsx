@@ -18,13 +18,10 @@ export function SkillsSection() {
         <h2 id={TITLE_ID} className="section-head type-label" data-reveal>
           Habilidades
         </h2>
-        {/* La aparición va en el envoltorio y el ensanchado de los paneles en la rejilla: así sus animaciones no se pisan */}
-        <div data-reveal>
-          <div ref={gridRef} className="skill-grid">
-            {SKILL_CATEGORIES.map((category, index) => (
-              <SkillPanel key={category.id} category={category} index={index} onSelect={setSelected} />
-            ))}
-          </div>
+        <div ref={gridRef} className="skill-grid">
+          {SKILL_CATEGORIES.map((category, index) => (
+            <SkillPanel key={category.id} category={category} index={index} onSelect={setSelected} />
+          ))}
         </div>
       </div>
 

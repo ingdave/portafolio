@@ -1,0 +1,53 @@
+// Barra de desplazamiento estilo Material. Solo queda el pulgar: sin flechas y sin pista. Es una píldora delgada
+// y tenue; mientras se hace scroll (clase `is-scrolling`, que pone useScrollbarActivity) o al pasar el cursor por
+// encima se oscurece y engorda. Chrome y Safari usan ::-webkit-scrollbar; Firefox, las propiedades estándar. Si
+// hay las dos, Chrome ignora las de WebKit, por eso las estándar van solo donde no existen.
+@use 'sass:map';
+@use '../abstracts' as *;
+
+$thumb-rest: fade(ink, 28%);
+$thumb-active: fade(ink, 72%);
+
+::-webkit-scrollbar {
+  @include square(14px);
+  background: transparent;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+  @include square(0);
+}
+
+::-webkit-scrollbar-thumb {
+  min-height: 3rem;
+  border: 4px solid transparent;
+  border-radius: map.get($radii, pill);
+  background-color: $thumb-rest;
+  background-clip: padding-box;
+  transition:
+    background-color 0.3s ease,
+    border-width 0.3s ease;
+}
+
+html.is-scrolling::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+  border-width: 3px;
+  background-color: $thumb-active;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: $thumb-rest transparent;
+  }
+
+  html.is-scrolling {
+    scrollbar-color: $thumb-active transparent;
+  }
+}

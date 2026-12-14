@@ -1,0 +1,13 @@
+// Fuentes autoalojadas (docs/design-system.md#tipografía): los .woff2 viven en src/assets/fonts con su licencia
+// OFL. Subconjunto latino (acentos, ñ, ¿, ¡). Ninguna petición a terceros.
+@use '../abstracts' as *;
+
+@each $weight in 400, 500 {
+  @font-face {
+    font-family: $font-family;
+    font-style: normal;
+    font-weight: $weight;
+    font-display: swap;
+    src: url('../../assets/fonts/inter-tight-latin-#{$weight}-normal.woff2') format('woff2');
+  }
+}

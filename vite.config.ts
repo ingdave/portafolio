@@ -1,5 +1,4 @@
 import react from '@vitejs/plugin-react';
-import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, type HtmlTagDescriptor, type Plugin } from 'vite';
 
 /**
@@ -29,7 +28,7 @@ function preloadFonts(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss(), preloadFonts()],
+  plugins: [react(), preloadFonts()],
   build: {
     // Por defecto Vite mete en el JavaScript, como base64, las imágenes de menos de 4 KB (los íconos más
     // pequeños). Eso engorda el único archivo que bloquea el primer pintado: mejor que sigan siendo archivos.

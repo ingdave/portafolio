@@ -47,13 +47,12 @@ export function TechModal({ techId, onClose }: TechModalProps) {
               <path d="M2 2l10 10M12 2L2 12" />
             </svg>
           </button>
-          <div className="flex flex-col items-center text-center">
+          <div className="modal-body">
             <h3 id={TITLE_ID} className="type-heading">
               {tech.modalTitle ?? tech.name}
             </h3>
-            <img src={tech.icon} alt="" width={112} height={112} className="mt-6 h-28 w-28 object-contain grayscale" />
-            <p className="type-body mt-6">{tech.description}</p>
-            <p className="type-label mt-3">{tech.summary}</p>
+            <img src={tech.icon} alt="" width={112} height={112} className="modal-icon" data-mono={tech.mono} />
+            <p className="type-body modal-description">{tech.description}</p>
           </div>
         </div>
       )}

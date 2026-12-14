@@ -1,0 +1,39 @@
+// Escala tipográfica (fluida: crece con el ancho de la pantalla). Va antes que los componentes: estos pueden
+// ajustar un tamaño sobre la clase de la escala.
+@use '../abstracts' as *;
+
+@layer components {
+  .type-display {
+    @include text(clamp(3.25rem, 9.7vw, 10rem), 1.08, -0.03em);
+  }
+
+  .type-title {
+    @include text(clamp(2.5rem, 8vw, 8rem), 1, -0.02em);
+    text-transform: uppercase;
+  }
+
+  .type-heading {
+    @include text(clamp(1.75rem, 3vw, 2.75rem), 1.15, -0.02em);
+  }
+
+  // Frases sueltas (el saludo y las fases de la presentación): el tamaño sale del ancho del contenedor (cqw)
+  // entre 8,4 para que ninguna salte de línea. Pide un ancestro con `container-type: inline-size`. Si una frase
+  // nueva es más larga que «Hola, soy David.», hay que volver a medirlo.
+  .type-phrase {
+    @include text(min(calc(100cqw / 8.4), 4.5rem), 1.08, -0.03em);
+    white-space: nowrap;
+  }
+
+  .type-lead {
+    @include text(clamp(1.25rem, 2vw, 1.75rem), 1.4, -0.01em);
+  }
+
+  .type-body {
+    @include text(1rem, 1.5);
+  }
+
+  .type-label {
+    @include text(0.875rem, 1.3);
+    color: token(muted);
+  }
+}

@@ -1,0 +1,97 @@
+// TechModal: un <dialog> nativo abierto con showModal(): el navegador lo pone en la capa superior, deja inerte el
+// resto y dibuja el fondo con ::backdrop. El diálogo es transparente y del tamaño del panel: así un clic que llega
+// al <dialog> es un clic en el fondo. Solo la entrada se anima; al cerrar desaparece de inmediato.
+@use '../abstracts' as *;
+
+$fade-in: 0.3s ease;
+
+// El estado del que parte la entrada
+@mixin _hidden {
+  opacity: 0;
+  transform: scale(0.94) translateY(16px);
+}
+
+@layer components {
+  .modal-dialog {
+    margin: auto; // el reset pone margin: 0 y anula el que usa el navegador para centrar el <dialog>
+    width: 90%;
+    max-width: 34rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: token(ink);
+    @include _hidden;
+    transition:
+      opacity $fade-in,
+      transform $fade-in;
+
+    &[open] {
+      opacity: 1;
+      transform: none;
+    }
+
+    &::backdrop {
+      background: fade(scrim, 55%);
+      opacity: 0;
+      transition: opacity $fade-in;
+    }
+
+    &[open]::backdrop {
+      opacity: 1;
+    }
+  }
+
+  @starting-style {
+    .modal-dialog[open] {
+      @include _hidden;
+    }
+
+    .modal-dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  .modal-panel {
+    position: relative;
+    border-radius: radius(panel);
+    padding: 2.5rem 2rem 2rem;
+    background-color: token(canvas);
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    @include grid-center;
+    @include square(2.5rem);
+    border: 0;
+    border-radius: 50%;
+    background: token(paper);
+    color: inherit;
+    cursor: pointer;
+    transition: background-color 0.25s ease;
+
+    &:hover {
+      background-color: token(line);
+    }
+  }
+
+  .modal-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .modal-icon {
+    margin-top: 1.5rem;
+    @include square(7rem);
+    object-fit: contain;
+    // A color, con la misma luz que el ícono de la lista bajo el cursor
+    filter: brightness(var(--icon-lit)) invert(var(--icon-invert, 0));
+  }
+
+  .modal-description {
+    margin-top: 1.5rem;
+  }
+}

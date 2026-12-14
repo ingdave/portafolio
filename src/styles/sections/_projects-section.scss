@@ -1,0 +1,61 @@
+// ProjectsSection: la lista, el estado vacío de las muestras de código y la vista previa que sigue al cursor.
+@use '../abstracts' as *;
+
+@layer components {
+  .project-list {
+    @include hairline(bottom);
+
+    li + li {
+      @include hairline;
+    }
+  }
+
+  .empty-state {
+    padding: 2.5rem 1rem 0;
+    max-width: 40rem;
+    color: token(muted);
+  }
+
+  .empty-state-text {
+    margin-top: 0.5rem;
+  }
+
+  .project-follower {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: z(follower);
+    width: min(22rem, 40vw);
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background-color: token(canvas);
+    box-shadow: 0 0 0 1px token(line);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .follower-visual {
+    @include fill;
+    @include flex-center(column);
+    gap: 1rem;
+    background-color: token(canvas);
+
+    img {
+      width: 40%;
+      height: auto;
+      max-height: 58%;
+      object-fit: contain;
+    }
+
+    span {
+      font-size: 0.875rem;
+      color: token(muted);
+    }
+
+    .follower-techs {
+      margin-top: -0.5rem;
+      font-size: 0.75rem;
+    }
+  }
+}

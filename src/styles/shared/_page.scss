@@ -1,0 +1,20 @@
+// Estructura común de las secciones.
+@use '../abstracts' as *;
+
+@layer components {
+  // 1160 px de contenido a 1440 de pantalla
+  .page-width {
+    width: min(100% - 2.5rem, 72.5rem);
+    margin-inline: auto;
+  }
+
+  .section-pad {
+    padding-block: clamp(4rem, 9vw, 8rem);
+  }
+
+  // Cabecera de cada bloque: etiqueta pequeña y un filete debajo
+  .section-head {
+    padding: 1.1rem 1rem;
+    @include hairline(bottom);
+  }
+}
