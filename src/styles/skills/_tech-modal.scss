@@ -87,7 +87,7 @@ $fade-in: 0.3s ease;
     margin-top: 1.5rem;
     @include square(7rem);
     object-fit: contain;
-    filter: grayscale(1);
+    filter: grayscale(1) brightness(0.75);
   }
 
   .modal-description {

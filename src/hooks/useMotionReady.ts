@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useState } from 'react';
 
 /**
  * `true` cuando ya se pintó el primer fotograma. Los efectos que no hacen falta para ese primer pintado
- * (reveals con ScrollTrigger, parallax, paneles, vista previa de proyectos, botones magnéticos, scroll
+ * (reveals con ScrollTrigger, parallax, vista previa de proyectos, botones magnéticos, scroll
  * suave y cursor) esperan a esta señal: así la pantalla de carga y el título aparecen sin que el
  * navegador tenga que montar antes decenas de animaciones, que en un móvil lento tardan varios cientos
  * de milisegundos. El título del hero y la pantalla de carga no esperan: son lo primero que se ve.

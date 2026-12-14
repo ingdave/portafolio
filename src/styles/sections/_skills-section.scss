@@ -1,4 +1,4 @@
-// SkillsSection: la rejilla de paneles. En escritorio el primero es el ancho (useSkillPanels los va cambiando).
+// SkillsSection: las categorías en columnas iguales, todas a la vista.
 @use '../abstracts' as *;
 
 @layer components {
@@ -6,9 +6,8 @@
     display: grid;
     grid-template-columns: 1fr;
 
-    @include from(lg) {
-      grid-template-columns: 40% 20% 20% 20%;
-      min-height: 34rem;
+    @include from(md) {
+      grid-template-columns: repeat(3, 1fr);
     }
   }
 }
