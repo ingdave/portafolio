@@ -5,6 +5,7 @@ import githubIcon from '../assets/technologies/github.webp';
 import html5Icon from '../assets/technologies/html5.webp';
 import jsIcon from '../assets/technologies/js.webp';
 import laravelIcon from '../assets/technologies/laravel.webp';
+import nodejsIcon from '../assets/technologies/nodejs.webp';
 import phpIcon from '../assets/technologies/php.webp';
 import pythonIcon from '../assets/technologies/python.webp';
 
@@ -42,6 +43,12 @@ export const TECHNOLOGIES = {
     icon: jsIcon,
     summary: 'Crear interactividad y dinamismo en las páginas web.',
     description: 'Lenguaje de programación que los desarrolladores utilizan para hacer páginas web interactivas.',
+  },
+  nodejs: {
+    name: 'Node.js',
+    icon: nodejsIcon,
+    summary: 'Ejecutar JavaScript en el servidor para crear APIs y aplicaciones web.',
+    description: 'Entorno de ejecución de código abierto que permite usar JavaScript fuera del navegador, en el lado del servidor.',
   },
   php: {
     name: 'PHP',
@@ -97,7 +104,7 @@ export interface SkillCategory {
 
 /** Las categorías, en el orden en que se leen. Cada una es un panel de la sección Habilidades. */
 export const SKILL_CATEGORIES: readonly SkillCategory[] = [
-  { id: 'desarrollo-web', title: 'Desarrollo Web', techs: ['html5', 'css3', 'js', 'php'] },
+  { id: 'desarrollo-web', title: 'Desarrollo Web', techs: ['html5', 'css3', 'js', 'nodejs', 'php'] },
   { id: 'frameworks', title: 'Frameworks', techs: ['bootstrap', 'laravel'] },
   { id: 'programacion-basica', title: 'Programación Básica', techs: ['python'] },
   { id: 'herramientas', title: 'Herramientas', techs: ['vscode', 'github'] },
