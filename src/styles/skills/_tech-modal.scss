@@ -31,7 +31,7 @@ $fade-in: 0.3s ease;
     }
 
     &::backdrop {
-      background: fade(ink, 55%);
+      background: fade(scrim, 55%);
       opacity: 0;
       transition: opacity $fade-in;
     }
@@ -87,14 +87,11 @@ $fade-in: 0.3s ease;
     margin-top: 1.5rem;
     @include square(7rem);
     object-fit: contain;
-    filter: grayscale(1) brightness(0.75);
+    // A color, con la misma luz que el ícono de la lista bajo el cursor
+    filter: brightness(var(--icon-lit)) invert(var(--icon-invert, 0));
   }
 
   .modal-description {
     margin-top: 1.5rem;
-  }
-
-  .modal-summary {
-    margin-top: 0.75rem;
   }
 }
