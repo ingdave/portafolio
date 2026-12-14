@@ -14,7 +14,7 @@ Siete colores en un mapa de Sass que se publica como custom properties; las clas
 Una página, secciones con `id`, menú de enlaces y *scrollspy* con `IntersectionObserver`. El estado "sección actual" vive en `aria-current`, no en una clase (lo actualiza `useScrollSpy`).
 
 ### Marcadores `data-*` para enganchar comportamiento
-El marcado declara qué es cada cosa (`data-reveal`, `data-magnetic`, `data-skill-panel`, `data-project-row`, `data-parallax`) y cada hook busca esos marcadores dentro de su alcance. Agregar un proyecto o una habilidad no toca ningún hook, y el hook no necesita conocer la estructura de las secciones.
+El marcado declara qué es cada cosa (`data-reveal`, `data-magnetic`, `data-project-row`, `data-parallax`) y cada hook busca esos marcadores dentro de su alcance. Agregar un proyecto o una habilidad no toca ningún hook, y el hook no necesita conocer la estructura de las secciones.
 
 ### Estado vacío explícito
 Cuando falta contenido (p. ej. muestras de código), se muestra un bloque vacío diseñado, no se oculta la sección ni se rellena con texto inventado.
@@ -37,7 +37,7 @@ Textos, redes, tecnologías y proyectos viven como datos tipados en `src/content
 Un dato (una URL, un nombre de proyecto) se escribe una vez en `src/content/` y se reutiliza. Si aparece copiado en dos sitios, se extrae.
 
 ### Un efecto = un hook, con limpieza (GSAP)
-Cada efecto de movimiento es un hook con `useGSAP` (que envuelve `gsap.context`) y `gsap.matchMedia`: se revierte al desmontar y se crea o se deshace solo si cambia la preferencia del usuario. Evita ScrollTriggers y letras duplicadas cuando React remonta en desarrollo. Los efectos de toda la página se enganchan desde `App` (`useSmoothScroll`, `useReveal`, `useMagneticButtons`) y los de una sección, desde su componente (`useHeroTitle`, `useParallax`, `useSkillPanels`, `useProjectFollower`). Los que no hacen falta para el primer pintado esperan a `useMotionReady`.
+Cada efecto de movimiento es un hook con `useGSAP` (que envuelve `gsap.context`) y `gsap.matchMedia`: se revierte al desmontar y se crea o se deshace solo si cambia la preferencia del usuario. Evita ScrollTriggers y letras duplicadas cuando React remonta en desarrollo. Los efectos de toda la página se enganchan desde `App` (`useSmoothScroll`, `useReveal`, `useMagneticButtons`) y los de una sección, desde su componente (`useHeroTitle`, `useParallax`, `useProjectFollower`). Los que no hacen falta para el primer pintado esperan a `useMotionReady`.
 
 ### Una condición, dos lugares
 Qué efectos corren según el dispositivo (`MOTION_OK`, `FINE_POINTER`, `DESKTOP`, `POINTER_EFFECTS`) está en [`src/lib/media.ts`](../src/lib/media.ts). Cuando el CSS necesita la misma condición (por ejemplo, ocultar el logo en línea de cada proyecto cuando hay vista previa), se copia con un comentario que lo avisa: si una cambia, cambia la otra.

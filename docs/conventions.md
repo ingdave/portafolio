@@ -23,7 +23,7 @@
 │   │   ├── skills/          # SkillPanel, TechModal
 │   │   ├── projects/        # ProjectRow
 │   │   └── ui/              # piezas sueltas: Typewriter, PhaseRotator, BackToTop, ExternalLink, CursorDot
-│   ├── hooks/               # un hook por efecto (useHeroTitle, useReveal, useSkillPanels…), useScrollSpy, useMotionReady
+│   ├── hooks/               # un hook por efecto (useHeroTitle, useReveal, useParallax…), useScrollSpy, useMotionReady
 │   ├── lib/                 # gsap.ts (registro único de GSAP), media.ts (condiciones), shapes.ts (formas orgánicas), intro.ts, magneticLetters.ts, magneticButtons.ts
 │   ├── content/             # navigation, about, roles, social, skills, projects (datos tipados)
 │   ├── assets/              # imágenes (WebP) y fuentes: Vite las procesa
@@ -46,8 +46,8 @@
 | Constantes de módulo | UPPER_SNAKE | `ABOUT` |
 | Componentes y hooks (React) | PascalCase / `use…` | `ProjectRow.tsx`, `useScrollSpy.ts` |
 | Clases CSS propias | kebab-case, por rol | `.btn`, `.menu-link`, `.skill-panel` |
-| Atributos que enganchan CSS o un hook con el marcado | `data-*` | `data-reveal`, `data-magnetic`, `data-skill-panel`, `data-project-row` |
-| Imágenes en `src/assets/` | kebab-case, sin espacios ni mayúsculas, el ícono con el nombre de su tecnología | `cluck-sys-logo.webp`, `vscode.webp` |
+| Atributos que enganchan CSS o un hook con el marcado | `data-*` | `data-reveal`, `data-magnetic`, `data-project-row` |
+| Imágenes en `src/assets/` | kebab-case, sin espacios ni mayúsculas, el ícono con el nombre de su tecnología | `cluck-sys-logo.webp`, `laravel.svg` |
 
 ## HTML
 

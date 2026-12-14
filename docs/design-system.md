@@ -13,8 +13,8 @@ La estructura, la tipografía a gran escala y el catálogo de movimientos se ins
 | `--color-canvas` | `#FFFFFF` | Hero, panel del modal y botón sobre fondo oscuro |
 | `--color-paper` | `#F1F5F8` | Fondo de la página |
 | `--color-ink` | `#1A3248` | Texto, botones, pie de página, menú y pantalla de carga |
-| `--color-muted` | `#4A5F73` | Texto secundario (etiquetas, descripciones) |
-| `--color-line` | `#D0D9E2` | Filetes, números en contorno y fondo del retrato mientras carga |
+| `--color-muted` | `#4A5F73` | Texto secundario (etiquetas, descripciones) y números en contorno |
+| `--color-line` | `#D0D9E2` | Filetes y fondo del retrato mientras carga |
 | `--color-on-ink-muted` | `#B2C5D7` | Texto secundario sobre `ink` (subtítulo y derechos de autor del pie) |
 | `--color-selection` | `#C2C4C5` | Fondo del texto seleccionado (el texto pasa a `ink`) |
 
@@ -37,7 +37,7 @@ Ratios calculados con la fórmula WCAG 2.x. AA exige 4.5:1 en texto normal, 3:1 
 | Botón `canvas` en hover (`#D6DADE`) con texto `ink` | 9.38 | ✅ AAA |
 | `line` sobre `paper` | 1.30 | ⚠️ Solo decorativo |
 
-**Consecuencia práctica:** `line` nunca lleva texto que importe (los números en contorno de los proyectos son decoración con `aria-hidden`; el contenido accesible va en `ink` o `muted`). Para texto secundario usa `muted`, no `line`.
+**Consecuencia práctica:** `line` nunca lleva texto que importe (es para filetes; el contenido accesible va en `ink` o `muted`). Para texto secundario usa `muted`, no `line`.
 
 ## Reglas de uso
 
@@ -74,14 +74,14 @@ Clases fluidas (`clamp()`): crecen con el ancho de la pantalla, sin saltos. Se u
 
 | Clase | Tamaño | Dónde |
 |---|---|---|
-| `.type-display` | 52 → 160 px | Título del hero (en la línea que se escribe, un rol largo se reduce lo justo para caber) |
+| `.type-display` | 52 → 148 px, menos en pantallas bajas (`.hero-title` lo limita para que las tres líneas quepan) | Título del hero (en la línea que se escribe, un rol largo se reduce lo justo para caber) |
 | `.type-title` | 40 → 128 px (mayúsculas) | Nombre de cada proyecto |
 | `.type-heading` | 28 → 44 px | Saludo, títulos de modal |
 | `.type-lead` | 20 → 28 px | Resumen |
 | `.phase-list` | según su columna, hasta 72 px (misma letra que `.type-display`) | Fases bajo el botón del currículum |
 | `.type-body` | 16 px | Texto corrido |
 | `.type-label` | 14 px, `muted` | Etiquetas de sección |
-| `.outline-number` | 56 → 160 px, solo contorno `line` | Número de cada proyecto (decorativo) |
+| `.outline-number` | 56 → 160 px, solo contorno `muted` | Número de cada proyecto (decorativo) |
 
 El «David Tejada.» gigante del pie tiene su propio tamaño (`.footer-giant`): su contenedor (`.footer-giant-wrap`) es un `container-type: inline-size` y el tamaño es `100cqw / 5.27`, donde 5,2203 es lo que mide el texto en em con Inter Tight 400 (se midió en el navegador y se deja un 1 % de aire). Así ocupa justo el ancho del contenido en cualquier pantalla, sin cortarse. **Si cambia el texto o la fuente hay que volver a medir ese número.** Su altura de línea (1.12) deja sitio al palito de la «j».
 
@@ -113,7 +113,7 @@ Las fuentes **no se piden a ningún proveedor**: ni Google Fonts, ni CDN, ni `@i
 
 Todo el movimiento se hace con GSAP (y Lenis para el scroll). Reglas generales:
 
-- Solo se animan `transform` y `opacity` (y, por excepción, `grid-template-columns` en los paneles de habilidades, los radios de las esquinas en las formas del retrato y de la pantalla de carga, y el trazo SVG de la señal de scroll). Nunca `visibility`: lo que aún no se reveló sigue en el árbol de accesibilidad y se puede leer y enfocar sin hacer scroll.
+- Solo se animan `transform` y `opacity` (y, por excepción, los radios de las esquinas en las formas del retrato y de la pantalla de carga, y el trazo SVG de la señal de scroll). Nunca `visibility`: lo que aún no se reveló sigue en el árbol de accesibilidad y se puede leer y enfocar sin hacer scroll.
 - Cada efecto vive en su propio hook (`src/hooks/`) dentro de `gsap.matchMedia()`, que lo crea y lo deshace solo si cambia la preferencia del usuario con la página abierta.
 - **Con `prefers-reduced-motion: reduce` no corre ninguno:** sin pantalla de carga, sin scroll suave, sin título partido, sin cursor, sin reveals. La página se ve completa desde el principio y cada fila de proyecto muestra su logo en línea.
 - Los efectos de puntero (letras y botones magnéticos, vista previa de proyectos, cursor) solo corren con ratón (`(hover: hover) and (pointer: fine)`) y en pantalla ancha. En táctil no se activan.
@@ -126,14 +126,13 @@ Todo el movimiento se hace con GSAP (y Lenis para el scroll). Reglas generales:
 | Título del hero | `useHeroTitle` | Movimiento permitido | SplitText en las dos líneas fijas: sus letras suben una a una cuando termina la carga y detrás sube entera la tercera |
 | Rol que se escribe | `Typewriter` | Movimiento permitido (si no, queda el primer rol) | La tercera línea del título escribe y borra los roles de [`content/roles.ts`](../src/content/roles.ts). Si un rol no cabe en una línea, la letra se reduce lo justo (`--role-em`) sin que el título se mueva. El nombre accesible del título no cambia |
 | Relevo de fases | `usePhaseRotator` | Movimiento permitido (si no, se ven las cuatro en lista) | Las letras de una fase suben y se voltean y las de la siguiente entran desde abajo; en bucle y solo en pantalla |
-| Volver al inicio | `BackToTop` (CSS) | Movimiento permitido (si no, queda quieto) | Doble flecha que brinca y se enciende de abajo hacia arriba; lleva al inicio |
+| Volver al inicio | `BackToTop` (CSS) | Movimiento permitido (si no, queda quieto) | Doble flecha en una muesca del color del pie; las dos brincan a la vez y las flechas se encienden de abajo hacia arriba. Lleva al inicio |
 | Letras magnéticas | `lib/magneticLetters` | Ratón | Las letras de las líneas fijas del título cercanas al cursor se acercan, se estiran y se inclinan |
 | Aparición al hacer scroll | `useReveal` | Movimiento permitido | Todo `[data-reveal]` sube 56 px y aparece; los que llegan a la vez entran en cascada. Se repite cada vez que se baja hasta él (se vuelve a esconder cuando queda del todo debajo de la ventana) |
 | Botones magnéticos | `useMagneticButtons` | Ratón | Todo `[data-magnetic]` se acerca al cursor (máx. 18 px) y vuelve con rebote |
 | Parallax del retrato | `useParallax` | Pantalla ancha y movimiento | El retrato entero flota ±10 % de su alto mientras cruza la pantalla (la foto no se amplía: se ve completa) |
 | Forma del retrato | `usePortraitMorph` | Movimiento permitido | Al llegar a la pantalla, un círculo pequeño e inclinado crece y se transforma con un rebote elástico en una forma orgánica; después cambia despacio entre tres formas (3,4 s cada una) y respira. Se pausa fuera de pantalla. Con movimiento reducido queda la forma quieta. El fondo del contenedor es `ink`, el color del borde de la foto, para que no se note su círculo |
-| Señal de scroll | `useScrollCue` + `ScrollCue` | Movimiento permitido | Un ratón con rueda y dos flechas, abajo en el hero y con enlace a la presentación. En bucle: el dibujo brinca y rebota (`bounce.out`, se estira al subir y se aplasta al caer), la rueda se estira y se encoge con un morph de `MorphSVGPlugin` y las flechas se encienden en cascada. Se pausa fuera de pantalla. `MorphSVGPlugin` (~9 KB comprimidos) se pide aparte con `loadMorphSVG` después del primer pintado, no va en el JavaScript inicial |
-| Paneles de habilidades | `useSkillPanels` | Pantalla ancha | El panel activo ocupa el doble; se activa con hover, toque o foco de teclado |
+| Señal de scroll | `useScrollCue` + `ScrollCue` | Movimiento permitido | Un ratón con rueda y dos flechas, abajo en el hero, encajado en una muesca del borde y con enlace a la presentación. En bucle: el dibujo y la muesca brincan y rebotan a la vez (`bounce.out`, se estiran al subir y se aplastan al caer), la rueda se estira y se encoge con un morph de `MorphSVGPlugin` y las flechas se encienden en cascada. Se pausa fuera de pantalla. `MorphSVGPlugin` (~9 KB comprimidos) se pide aparte con `loadMorphSVG` después del primer pintado, no va en el JavaScript inicial |
 | Vista previa de proyectos | `useProjectFollower` | Ratón, pantalla ancha y movimiento | Una caja sigue al cursor y desliza la imagen de cada fila |
 | Punto del cursor | `CursorDot` | Ratón y movimiento | Punto con retraso; se convierte en anillo sobre enlaces y se esconde sobre la lista de proyectos |
 | Menú que se despliega | `MorphMenu` | Siempre (transición CSS) | Píldora «Explora +» que se ensancha; con movimiento reducido la transición se acorta a cero |

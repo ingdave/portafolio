@@ -26,7 +26,7 @@ La estructura y los movimientos de esta versión parten de [patricktischendorf.d
 | **Entrada** | Una pila de tarjetas con los logos de mis proyectos y mi foto cae y deja subir un telón. Solo en la primera visita de cada sesión (~1,2 s) | Que la primera impresión sea un gesto, no una barra de progreso |
 | **Menú** | Una píldora «Explora +» fija que se despliega con las cuatro secciones | La navegación mínima que no le roba protagonismo al contenido |
 | **Acerca de mí** | El titular a pantalla completa que entra letra por letra, y letras que se estiran al acercar el cursor; después, mi presentación y mi retrato con parallax | La tipografía a gran escala como protagonista |
-| **Habilidades** | Cuatro paneles por categoría que se ensanchan al pasar el cursor, tocar o enfocar con el teclado, y cada tecnología abre su ficha | Que explorar tus conocimientos sea una interacción, no una lista |
+| **Habilidades** | Tres columnas (Frontend, Backend y Herramientas), con los frameworks en un grupo aparte y todas las tecnologías a la vista; cada una abre su ficha | Que tus conocimientos se lean de un vistazo y el detalle quede a un clic |
 | **Proyectos** | Una fila por proyecto, con número en contorno y nombre en mayúsculas; una vista previa sigue al cursor | Que el trabajo se vea grande y se recorra de un vistazo |
 | **Hablemos** | Una invitación directa a escribirme por LinkedIn, enlaces y mi nombre a todo el ancho | Un cierre contundente, con una sola acción clara |
 
