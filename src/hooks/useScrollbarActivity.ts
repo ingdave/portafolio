@@ -5,7 +5,7 @@ const IDLE_MS = 900;
 
 /**
  * Marca `<html>` con la clase `is-scrolling` mientras la página se desplaza y la quita `IDLE_MS` después del
- * último movimiento. El CSS la usa para oscurecer y engordar la barra de desplazamiento (ver globals.css).
+ * último movimiento. El CSS la usa para oscurecer y engordar la barra de desplazamiento (ver styles/base/_scrollbar.scss).
  * No toca el scroll: solo escucha el evento (pasivo), así que sirve igual con Lenis que sin él.
  */
 export function useScrollbarActivity() {

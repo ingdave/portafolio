@@ -1,0 +1,37 @@
+// Acceso a los valores de diseño. Un nombre mal escrito detiene la compilación en vez de fallar en silencio.
+@use 'sass:map';
+@use 'tokens' as *;
+
+@function _require($map, $name, $kind) {
+  @if not map.has-key($map, $name) {
+    @error '#{$kind} desconocido: #{$name}';
+  }
+  @return map.get($map, $name);
+}
+
+/// Color de la paleta, como custom property.
+@function token($name) {
+  $value: _require($colors, $name, 'Color');
+  @return var(--color-#{$name});
+}
+
+/// El color rebajado hacia la transparencia.
+@function fade($name, $amount) {
+  @return color-mix(in srgb, token($name) $amount, transparent);
+}
+
+/// Mezcla de dos colores de la paleta: $amount del primero.
+@function blend($name, $amount, $other) {
+  @return color-mix(in srgb, token($name) $amount, token($other));
+}
+
+/// Radio de la escala, como custom property.
+@function radius($name) {
+  $value: _require($radii, $name, 'Radio');
+  @return var(--radius-#{$name});
+}
+
+/// Nivel de apilado.
+@function z($name) {
+  @return _require($z, $name, 'Nivel de apilado');
+}

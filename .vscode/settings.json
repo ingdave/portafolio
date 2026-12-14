@@ -1,4 +1,0 @@
-{
-  // Le enseña al validador de CSS de VS Code las reglas propias de Tailwind, sin silenciar las desconocidas.
-  "css.customData": [".vscode/tailwind.css-data.json"]
-}

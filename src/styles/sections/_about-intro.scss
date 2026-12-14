@@ -1,0 +1,91 @@
+// AboutSection, segunda parte: la presentación con su retrato.
+// En móvil y tablet es una columna centrada (saludo, foto, texto); en escritorio, texto a la izquierda y foto a
+// la derecha, con dos filas `1fr` que centran el texto cuando la foto es más alta que él.
+@use '../abstracts' as *;
+
+@layer components {
+  .intro {
+    padding-block: clamp(4rem, 10vw, 9rem);
+  }
+
+  .intro-grid {
+    display: grid;
+    row-gap: 2.5rem;
+    text-align: center;
+  }
+
+  .intro-summary {
+    max-width: 36rem;
+    margin-inline: auto;
+  }
+
+  .intro-cta {
+    margin-top: 2.5rem;
+  }
+
+  .intro-phases {
+    margin-top: 3rem;
+  }
+
+  @include from(lg) {
+    .intro-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr auto auto 1fr;
+      grid-template-areas:
+        '. portrait'
+        'greeting portrait'
+        'body portrait'
+        '. portrait';
+      column-gap: 5rem;
+      row-gap: 0;
+      text-align: left;
+    }
+
+    .intro-greeting {
+      grid-area: greeting;
+    }
+
+    .intro-portrait {
+      grid-area: portrait;
+      align-self: center;
+    }
+
+    .intro-body {
+      grid-area: body;
+      margin-top: 2.5rem;
+    }
+
+    .intro-summary {
+      margin-inline: 0;
+    }
+  }
+
+  // ── Retrato ── Más pequeño en móvil y tablet, para que no se coma la pantalla entre el saludo y el texto
+  .portrait {
+    position: relative;
+    width: min(75%, 21rem);
+    aspect-ratio: 1;
+    margin-inline: auto;
+
+    @include from(lg) {
+      width: min(100%, 28rem);
+    }
+  }
+
+  // Menos redonda que un círculo (arriba más cuadrada, abajo redondeada). usePortraitMorph la anima entre tres
+  // formas parecidas; esta es la que ve quien no tiene animaciones. El fondo es `ink`, el mismo color que el borde
+  // de la foto, para que el círculo de la foto no se note.
+  .portrait-shape {
+    --portrait-shape: #{$organic-shape};
+    @include fill;
+    overflow: hidden;
+    border-radius: var(--portrait-shape);
+    background-color: token(ink);
+
+    // La foto de origen ya es un círculo con la cabeza dentro: se muestra entera (si se amplía, se corta el pelo)
+    img {
+      @include fill;
+      @include cover;
+    }
+  }
+}

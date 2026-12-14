@@ -1,0 +1,14 @@
+// SkillsSection: la rejilla de paneles. En escritorio el primero es el ancho (useSkillPanels los va cambiando).
+@use '../abstracts' as *;
+
+@layer components {
+  .skill-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+
+    @include from(lg) {
+      grid-template-columns: 40% 20% 20% 20%;
+      min-height: 34rem;
+    }
+  }
+}

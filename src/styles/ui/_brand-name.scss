@@ -1,0 +1,9 @@
+// BrandName: el ® que acompaña al nombre.
+@use '../abstracts' as *;
+
+@layer components {
+  .brand-mark {
+    @include square(1.05em);
+    flex: none;
+  }
+}

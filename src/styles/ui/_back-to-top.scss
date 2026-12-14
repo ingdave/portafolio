@@ -1,0 +1,62 @@
+// BackToTop: centrado entre el contenido y el pie. Sube media sección para no dejar un hueco doble. El área
+// clicable (48 px) es mayor que el dibujo (25 px).
+@use '../abstracts' as *;
+
+$loop: 1.8s ease-in-out infinite;
+
+@layer components {
+  .back-to-top {
+    position: relative;
+    @include grid-center;
+    @include square(3rem);
+    margin: calc(-1 * clamp(2rem, 4.5vw, 4rem)) auto 2.5rem;
+    border-radius: 50%;
+    color: token(ink);
+
+    svg {
+      display: block;
+      overflow: visible;
+    }
+
+    // El dibujo da un brinco y las flechas se encienden de abajo hacia arriba (la primera del SVG es la de arriba)
+    @include motion-ok {
+      svg {
+        animation: back-to-top-hop $loop;
+      }
+
+      path {
+        animation: back-to-top-light $loop backwards;
+      }
+
+      path:first-child {
+        animation-delay: 0.2s;
+      }
+    }
+  }
+
+  @keyframes back-to-top-hop {
+    0%,
+    70%,
+    100% {
+      translate: 0 0;
+    }
+
+    35% {
+      translate: 0 -7px;
+    }
+  }
+
+  @keyframes back-to-top-light {
+    0%,
+    70%,
+    100% {
+      opacity: 0.3;
+      translate: 0 0;
+    }
+
+    35% {
+      opacity: 1;
+      translate: 0 -2px;
+    }
+  }
+}

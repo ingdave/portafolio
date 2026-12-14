@@ -1,0 +1,42 @@
+// Valores de diseño: la única fuente de colores, radios, cortes y apilado (docs/design-system.md).
+@use 'sass:string';
+
+// Paleta: un solo tono, el azul marino #1A3248 (matiz 209°), en sus variaciones de luz y saturación.
+$colors: (
+  canvas: #ffffff, // hero, panel del modal, botón sobre fondo oscuro
+  paper: #f1f5f8, // fondo de la página
+  ink: #1a3248, // texto, botones, pie de página y pantalla de carga
+  muted: #4a5f73, // texto secundario (6,0:1 sobre paper)
+  line: #d0d9e2, // filetes y números en contorno
+  on-ink-muted: #b2c5d7, // texto secundario sobre ink (7,4:1)
+  selection: #c2c4c5, // fondo del texto seleccionado; el texto pasa a ink (7,5:1)
+);
+
+$radii: (
+  pill: 999px,
+  panel: 1.5rem,
+  section: clamp(1.5rem, 4vw, 3.5rem), // esquinas redondeadas del hero (abajo) y del pie (arriba)
+);
+
+// Relevo libre de Artific (de pago, Power Type Foundry). Para cambiarla: este nombre y los .woff2 de base/_fonts.scss.
+$font-family: 'Inter Tight';
+
+$breakpoints: (
+  md: 768px,
+  lg: 992px,
+);
+
+// Orden de apilado de todo lo que flota sobre la página, de abajo arriba.
+$z: (
+  wordmark: 20,
+  follower: 40,
+  overlay: 50,
+  menu: 60,
+  cursor: 90,
+  loader: 100,
+);
+
+$ease-emphasized: cubic-bezier(0.65, 0, 0.15, 1);
+
+// La forma del retrato y de la carga. Es la misma que SHAPE_A en src/lib/shapes.ts: si cambias una, cambia la otra.
+$organic-shape: string.unquote('30% 42% 50% 50% / 32% 36% 60% 60%');

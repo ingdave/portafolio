@@ -1,0 +1,16 @@
+// Publica los valores de diseño como custom properties, para el CSS y para lo que lee el navegador en marcha.
+@use 'sass:meta';
+@use '../abstracts' as *;
+
+:root {
+  @each $name, $value in $colors {
+    --color-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $radii {
+    --radius-#{$name}: #{$value};
+  }
+
+  --font-sans: #{meta.inspect($font-family)}, ui-sans-serif, system-ui, sans-serif;
+  --edge: clamp(1.25rem, 3.9vw, 3.5rem); // margen de lo que va pegado al borde
+}

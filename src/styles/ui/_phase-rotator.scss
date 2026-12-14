@@ -1,0 +1,39 @@
+// PhaseRotator: fases que se relevan bajo el botón del currículum, con la letra del título del hero.
+// El tamaño sale del ancho de la columna (cqw) dividido entre lo que mide en em la frase más larga (8,24 para
+// «Análisis de requisitos»; 8,4 deja un 2 % de aire), para que ninguna salte de línea. Si cambian las frases o la
+// fuente, hay que volver a medirlo.
+@use '../abstracts' as *;
+
+@layer components {
+  .phase-frame {
+    container-type: inline-size;
+  }
+
+  .phase-list {
+    @include text(min(calc(100cqw / 8.4), 4.5rem), 1.08, -0.03em);
+    white-space: nowrap;
+
+    li {
+      padding-block: 0.08em;
+    }
+
+    // Con movimiento permitido todas ocupan la misma celda, que es la máscara: usePhaseRotator las releva
+    @include motion-ok {
+      display: grid;
+      overflow: clip;
+      perspective: 600px;
+
+      li {
+        grid-area: 1 / 1;
+      }
+
+      li:not(:first-child) {
+        opacity: 0;
+      }
+    }
+
+    .char {
+      @include split-char(50% 50%);
+    }
+  }
+}

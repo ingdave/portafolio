@@ -20,10 +20,10 @@ export function SiteFooter() {
         <h2 id={TITLE_ID} className="sr-only">
           Hablemos
         </h2>
-        <p className="footer-cta-text max-w-3xl text-on-ink-muted" data-reveal>
+        <p className="footer-cta-text" data-reveal>
           Construyamos soluciones tecnológicas juntos.
         </p>
-        <ExternalLink href={LINKEDIN_URL} className="btn btn--light mt-9" data-magnetic>
+        <ExternalLink href={LINKEDIN_URL} className="btn btn--light footer-cta-button" data-magnetic>
           Escríbeme por LinkedIn
         </ExternalLink>
       </div>
@@ -46,7 +46,7 @@ export function SiteFooter() {
             <h3>Currículum</h3>
             <ul>
               {/* Todavía sin enlace: cuando haya archivo, vuelve a ser un <ExternalLink> con su dirección en social.ts. */}
-              <li className="font-medium">Ver currículum</li>
+              <li className="footer-pending">Ver currículum</li>
             </ul>
           </div>
         </div>

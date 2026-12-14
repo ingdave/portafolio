@@ -1,0 +1,54 @@
+// IntroLoader: la pantalla de carga, con las tarjetas que caen y el telón que sube.
+@use '../abstracts' as *;
+
+@layer components {
+  .intro-loader {
+    position: fixed;
+    inset: 0;
+    z-index: z(loader);
+    @include grid-center;
+    background-color: token(ink);
+    color: token(canvas);
+  }
+
+  // Cuadrada, como el retrato, para que las formas se vean igual. Se encoge en pantallas estrechas o bajas para
+  // que los logos que se abren alrededor no se salgan.
+  .loader-stack {
+    position: relative;
+    width: min(11.5rem, 42vw, 30vh);
+    aspect-ratio: 1;
+  }
+
+  // IntroLoader va cambiando la forma (src/lib/shapes.ts)
+  .loader-card {
+    @include fill;
+    overflow: hidden;
+    border-radius: $organic-shape;
+    background-color: token(canvas);
+    box-shadow: 0 0 0 1px token(line);
+
+    img {
+      @include cover;
+    }
+
+    // La foto va sobre el color de la pantalla de carga, que es el del borde de su propio círculo: así no se nota
+    &:not(.loader-card--logo) {
+      background-color: token(ink);
+    }
+  }
+
+  .loader-card--logo img {
+    object-fit: contain;
+    padding: 20%;
+  }
+
+  .loader-wordmark {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 0;
+    @include flex-center;
+    gap: 0.4em;
+    width: 100%;
+    font-weight: 500;
+  }
+}

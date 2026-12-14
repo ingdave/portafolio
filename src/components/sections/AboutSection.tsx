@@ -31,7 +31,7 @@ export function AboutSection({ introReady }: { introReady: boolean }) {
         <h1 id={TITLE_ID} data-hero-title className="hero-title page-width type-display">
           {/* El nombre del título no cambia mientras se escribe: los lectores de pantalla reciben este texto. */}
           <span className="sr-only">{[...ABOUT.headline, ROLES[0]].join(' ')}</span>
-          <span className="block" aria-hidden="true">
+          <span className="hero-lines" aria-hidden="true">
             {ABOUT.headline.map((line) => (
               <Fragment key={line}>
                 <span className="hero-line" data-hero-split>
@@ -40,7 +40,7 @@ export function AboutSection({ introReady }: { introReady: boolean }) {
               </Fragment>
             ))}
             <span className="hero-line hero-type-line">
-              <span className="block" data-hero-rise>
+              <span className="hero-rise" data-hero-rise>
                 <Typewriter roles={ROLES} start={introReady} />
               </span>
             </span>
@@ -78,12 +78,12 @@ export function AboutSection({ introReady }: { introReady: boolean }) {
             </div>
           </div>
           <div className="intro-body" data-reveal>
-            <p className="intro-summary type-lead max-w-xl">{ABOUT.summary}</p>
+            <p className="intro-summary type-lead">{ABOUT.summary}</p>
             {/* Todavía sin enlace: cuando haya un archivo, se vuelve un <a href download>. */}
-            <button type="button" className="btn mt-10" data-magnetic>
+            <button type="button" className="btn intro-cta" data-magnetic>
               Descargar Currículum
             </button>
-            <PhaseRotator phases={ABOUT.phases} className="mt-12" />
+            <PhaseRotator phases={ABOUT.phases} className="intro-phases" />
           </div>
         </div>
       </div>

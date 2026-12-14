@@ -1,0 +1,36 @@
+// Botón en píldora, oscuro por defecto y claro para las zonas oscuras.
+@use '../abstracts' as *;
+
+@mixin _variant($background, $text) {
+  background-color: token($background);
+  color: token($text);
+
+  &:hover {
+    background-color: blend($background, 82%, $text);
+  }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.95rem 1.6rem;
+    border: 0;
+    border-radius: radius(pill);
+    font: inherit;
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+    @include _variant(ink, canvas);
+  }
+
+  .btn--light {
+    @include _variant(canvas, ink);
+  }
+}

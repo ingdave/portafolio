@@ -1,0 +1,89 @@
+// ProjectRow: una fila por proyecto con el nombre enorme. Por defecto el número va a la izquierda y el nombre a
+// la derecha; data-flip los intercambia.
+@use '../abstracts' as *;
+
+// Cómo se alinea el bloque del nombre
+@mixin _align($side) {
+  justify-items: $side;
+  text-align: $side;
+}
+
+@layer components {
+  .project-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: clamp(1.75rem, 5vw, 4.5rem) 1rem;
+    color: token(ink);
+    text-decoration: none;
+    transition: opacity 0.4s ease;
+
+    &[data-flip='true'] {
+      flex-direction: row-reverse;
+    }
+  }
+
+  .outline-number {
+    @include text(clamp(3.5rem, 11vw, 10rem), 1);
+    color: transparent;
+    -webkit-text-stroke: 1px token(line);
+    user-select: none;
+  }
+
+  .project-name-wrap {
+    display: grid;
+    gap: 0.75rem;
+    justify-items: end;
+    text-align: right;
+  }
+
+  .project-row[data-flip='true'] .project-name-wrap {
+    @include _align(start);
+    text-align: left;
+  }
+
+  // En pantallas estrechas no cabe el número al lado del nombre: se apilan, alineados a la izquierda
+  @include below(md) {
+    .project-row,
+    .project-row[data-flip='true'] {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .project-name-wrap,
+    .project-row[data-flip='true'] .project-name-wrap {
+      justify-items: start;
+      text-align: left;
+    }
+
+    .project-row .type-title {
+      font-size: clamp(1.9rem, 8.6vw, 2.5rem);
+      overflow-wrap: anywhere;
+    }
+
+    .outline-number {
+      font-size: 3.5rem;
+    }
+  }
+
+  .project-thumb {
+    @include square(3.5rem);
+    object-fit: contain;
+  }
+
+  @include fine-pointer {
+    .project-list:has(.project-row:hover) .project-row:not(:hover) {
+      opacity: 0.3;
+    }
+  }
+
+  // Con vista previa que sigue al cursor, el logo ya no hace falta dentro de la fila
+  @include pointer-effects {
+    .project-thumb {
+      display: none;
+    }
+  }
+}

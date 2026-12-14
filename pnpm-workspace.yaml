@@ -1,0 +1,5 @@
+# Scripts de instalación de dependencias. `sass` (el respaldo en JavaScript de sass-embedded) trae
+# @parcel/watcher, cuyo script solo compila su binario cuando no hay uno ya hecho: no hace falta aquí.
+# Se declara como ignorado para que `pnpm install` no falle (tampoco al publicar).
+allowBuilds:
+  '@parcel/watcher': false

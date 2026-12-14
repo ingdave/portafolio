@@ -1,0 +1,58 @@
+// AboutSection, primera parte: el título ocupa la pantalla entera y sus líneas van escalonadas.
+@use '../abstracts' as *;
+
+@layer components {
+  .hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100svh;
+    padding-block: 7rem 6.5rem;
+    background-color: token(canvas);
+    // Esquinas inferiores redondeadas: el hero blanco «se apoya» sobre el fondo de la página
+    border-radius: 0 0 radius(section) radius(section);
+  }
+
+  .hero-title,
+  .hero-lines,
+  .hero-rise {
+    display: block;
+  }
+
+  .hero-line {
+    display: block;
+    overflow: clip;
+    padding-block: 0.06em;
+  }
+
+  .hero-title {
+    &.is-settled .hero-line {
+      overflow: visible;
+    }
+
+    .char {
+      @include split-char(50% 100%);
+    }
+  }
+
+  .hero-cta {
+    position: absolute;
+    bottom: 3rem;
+    left: var(--edge);
+  }
+
+  @include from(md) {
+    .hero-line:nth-child(1) {
+      padding-left: 4%;
+    }
+
+    .hero-line:nth-child(2) {
+      padding-left: 26%;
+    }
+
+    .hero-line:nth-child(3) {
+      padding-left: 14%;
+    }
+  }
+}
