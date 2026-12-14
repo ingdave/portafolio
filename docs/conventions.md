@@ -79,7 +79,7 @@ Todo vive en `src/styles/`. [`main.scss`](../src/styles/main.scss) es el único 
 
 - **Componente nuevo:** crea su parcial (`ui/_mi-pieza.scss`), empieza con `@use '../abstracts' as *;`, envuelve las reglas en `@layer components` y agrégalo a `main.scss`.
 - **Reutiliza antes de escribir:** colores con `token()`, `fade()` y `blend()`; cortes con `from()` y `below()`; condiciones con `motion-ok`, `fine-pointer` y `pointer-effects`; cajas y texto con `fill`, `cover`, `square`, `grid-center`, `flex-center`, `hairline`, `text`, `button-reset`. Un patrón que aparece 3 veces se vuelve mixin.
-- Colores, radios y fuentes salen **solo** de `abstracts/_tokens.scss`. Un `#hex` fuera de ese archivo es un error de revisión. Excepciones: `<meta name="theme-color">` del HTML, que no admite `var()` y debe coincidir con `paper`, y el blanco puro del punto del cursor, que solo existe para que `mix-blend-mode: difference` lo invierta.
+- Colores, radios y fuentes salen **solo** de `abstracts/_tokens.scss`. Un `#hex` fuera de ese archivo es un error de revisión. Excepciones: `<meta name="theme-color">` del HTML, que no admite `var()` y debe coincidir con el `paper` claro (al cambiar de tema lo actualiza `lib/theme.ts`), y el blanco puro del punto del cursor, que solo existe para que `mix-blend-mode: difference` lo invierta.
 - **Clases por rol**, no utilidades en el marcado. La única utilidad es `.sr-only`.
 - Anida solo estados y descendientes (`&:hover`, `&.is-open`, `img`). No armes nombres con `&-sufijo`: la clase completa tiene que poder buscarse.
 - Estados con atributos accesibles cuando existen: `[aria-current]`, `[aria-expanded]`, `[disabled]`. Clases de estado solo si no hay un atributo ARIA o nativo equivalente: el modal usa `dialog[open]`.

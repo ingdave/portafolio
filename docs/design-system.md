@@ -17,8 +17,29 @@ La estructura, la tipografía a gran escala y el catálogo de movimientos se ins
 | `--color-line` | `#D0D9E2` | Filetes y fondo del retrato mientras carga |
 | `--color-on-ink-muted` | `#B2C5D7` | Texto secundario sobre `ink` (subtítulo y derechos de autor del pie) |
 | `--color-selection` | `#C2C4C5` | Fondo del texto seleccionado (el texto pasa a `ink`) |
+| `--color-scrim` | `#1A3248` | Velo detrás del menú y del modal |
+| `--color-photo` | `#1A3248` | Borde de la foto del retrato: no cambia con el tema |
 
 Los estados derivados (hover, activo, overlay) se calculan con `color-mix()` a partir de un primitivo; no se escriben hex nuevos.
+
+## Modo oscuro
+
+**El tema claro es siempre el de partida:** no se mira `prefers-color-scheme` ni se guarda la elección, así que cada visita (y cada recarga) arranca en claro. El oscuro se activa con el ícono de sol y luna que va al lado de «® David Tejada» (se va con el scroll, como la marca).
+
+Es el **contraste opuesto** con el mismo tono: lo que era tinta pasa a papel y al revés, de modo que el pie, el menú y los botones quedan claros. Los valores que cambian están en `$colors-dark` y se publican en `:root[data-theme="dark"]`.
+
+| Token | Hex en oscuro |
+|---|---|
+| `--color-canvas` | `#1A3248` |
+| `--color-paper` | `#0F1F2E` |
+| `--color-ink` | `#F1F5F8` |
+| `--color-muted` | `#A9BBCD` |
+| `--color-line` | `#2A425A` |
+| `--color-on-ink-muted` | `#4A5F73` |
+| `--color-selection` | `#4A5F73` |
+| `--color-scrim` | `#050C13` |
+
+Los íconos de las tecnologías en reposo van más claros (`--icon-dim`), y los logos negros (GitHub y Next.js, marcados con `mono` en `content/skills.ts`) se invierten para no desaparecer.
 
 ## Contraste
 
@@ -44,7 +65,7 @@ Ratios calculados con la fórmula WCAG 2.x. AA exige 4.5:1 en texto normal, 3:1 
 - **Fondo de página:** `paper`. El hero y el panel del modal van en `canvas`, para que el título destaque.
 - **Zonas oscuras** (pie, menú abierto, pantalla de carga): fondo `ink` y texto `canvas` / `on-ink-muted`. Dentro de ellas el anillo de foco pasa a `canvas` (variable `--focus`).
 - **Botón** (`.btn`): píldora `ink` con texto `canvas`. Sobre fondo oscuro, `.btn--light` invierte los colores. No hay un botón «de acción» de otro color.
-- **Imágenes:** el retrato y los logos de los proyectos (en la pantalla de carga, en la vista previa y en la fila) van siempre a color. Los íconos de las tecnologías de Habilidades (y el de su modal) siguen en escala de grises (`filter: grayscale(1)`) y recuperan su color al pasar el cursor o al enfocarlos.
+- **Imágenes:** el retrato y los logos de los proyectos (en la pantalla de carga, en la vista previa y en la fila) van siempre a color. Los íconos de las tecnologías de Habilidades siguen en escala de grises (`filter: grayscale(1)`) y recuperan su color al pasar el cursor o al enfocarlos; el de su modal se ve siempre a color.
 - **Selección de texto:** `::selection` usa `--color-selection` de fondo y `ink` de texto, también sobre las zonas oscuras.
 - **Barra de desplazamiento:** estilo Material (ver [Barra de desplazamiento](#barra-de-desplazamiento)).
 - **Sombras:** no hay sombras difusas. La jerarquía se logra con filetes (`line`), tamaño y espacio; las tarjetas flotantes (pantalla de carga y vista previa de proyectos) llevan solo un anillo de 1 px en `line` (`box-shadow: 0 0 0 1px`).
@@ -113,7 +134,7 @@ Las fuentes **no se piden a ningún proveedor**: ni Google Fonts, ni CDN, ni `@i
 
 Todo el movimiento se hace con GSAP (y Lenis para el scroll). Reglas generales:
 
-- Solo se animan `transform` y `opacity` (y, por excepción, los radios de las esquinas en las formas del retrato y de la pantalla de carga, y el trazo SVG de la señal de scroll). Nunca `visibility`: lo que aún no se reveló sigue en el árbol de accesibilidad y se puede leer y enfocar sin hacer scroll.
+- Solo se animan `transform` y `opacity` (y, por excepción, `grid-template-columns` en los paneles de habilidades, los radios de las esquinas en las formas del retrato y de la pantalla de carga, y el trazo SVG de la señal de scroll). Nunca `visibility`: lo que aún no se reveló sigue en el árbol de accesibilidad y se puede leer y enfocar sin hacer scroll.
 - Cada efecto vive en su propio hook (`src/hooks/`) dentro de `gsap.matchMedia()`, que lo crea y lo deshace solo si cambia la preferencia del usuario con la página abierta.
 - **Con `prefers-reduced-motion: reduce` no corre ninguno:** sin pantalla de carga, sin scroll suave, sin título partido, sin cursor, sin reveals. La página se ve completa desde el principio y cada fila de proyecto muestra su logo en línea.
 - Los efectos de puntero (letras y botones magnéticos, vista previa de proyectos, cursor) solo corren con ratón (`(hover: hover) and (pointer: fine)`) y en pantalla ancha. En táctil no se activan.
@@ -122,7 +143,10 @@ Todo el movimiento se hace con GSAP (y Lenis para el scroll). Reglas generales:
 | Efecto | Hook / componente | Condición | Detalle |
 |---|---|---|---|
 | Pantalla de carga | `IntroLoader` | Primera visita de la sesión, sin movimiento reducido | La pila (logos y foto) se abre alrededor de la foto, se recoge, cae y sube el telón; cada pieza hace morph entre las formas del retrato (`lib/shapes.ts`); ~3 s; bloquea el scroll mientras corre |
+| Cambio de tema | `lib/theme` | Movimiento permitido y View Transitions (si no, cambia de golpe) | Un fundido corto de toda la página |
+| Ícono del tema | `ThemeToggle` (CSS) y `useIconHop` | El brinco, con movimiento permitido | La luna y el sol se relevan girando; además brinca y rebota en bucle |
 | Scroll suave | `useSmoothScroll` | Movimiento permitido | Lenis (`duration 1.2`), enganchado al reloj de GSAP; resuelve las anclas `#id` |
+| Paneles de habilidades | `useSkillPanels` | Pantalla ancha | El panel activo ocupa el doble y despliega sus tecnologías; se activa con hover, toque o foco de teclado; con movimiento reducido el cambio es instantáneo |
 | Título del hero | `useHeroTitle` | Movimiento permitido | SplitText en las dos líneas fijas: sus letras suben una a una cuando termina la carga y detrás sube entera la tercera |
 | Rol que se escribe | `Typewriter` | Movimiento permitido (si no, queda el primer rol) | La tercera línea del título escribe y borra los roles de [`content/roles.ts`](../src/content/roles.ts). Si un rol no cabe en una línea, la letra se reduce lo justo (`--role-em`) sin que el título se mueva. El nombre accesible del título no cambia |
 | Relevo de fases | `usePhaseRotator` | Movimiento permitido (si no, se ven las cuatro en lista) | Las letras de una fase suben y se voltean y las de la siguiente entran desde abajo; en bucle y solo en pantalla |

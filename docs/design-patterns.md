@@ -8,7 +8,7 @@ Qué patrones se usan, dónde, y cuáles se evitan a propósito. El criterio: es
 ```
 $colors (abstracts/_tokens)  →  --color-ink (base/_root)  →  token(ink) en .btn, .morph-menu, .site-footer
 ```
-Siete colores en un mapa de Sass que se publica como custom properties; las clases de componente los piden con `token()` y derivan los estados (hover, overlay, la barra de desplazamiento) con `fade()` y `blend()`, que emiten `color-mix()`. Con una paleta de un solo tono no hacen falta tokens semánticos intermedios: si algún día hay temas, se agregan entonces. Un rediseño toca los tokens y las clases, no cada componente. Ver [design-system.md](design-system.md).
+Los colores viven en un mapa de Sass que se publica como custom properties; las clases de componente los piden con `token()` y derivan los estados (hover, overlay, la barra de desplazamiento) con `fade()` y `blend()`, que emiten `color-mix()`. Con una paleta de un solo tono no hacen falta tokens semánticos intermedios: el modo oscuro solo redefine esas mismas custom properties en `:root[data-theme='dark']`, sin tocar los componentes. Un rediseño toca los tokens y las clases, no cada componente. Ver [design-system.md](design-system.md).
 
 ### Landing de scroll con anclas
 Una página, secciones con `id`, menú de enlaces y *scrollspy* con `IntersectionObserver`. El estado "sección actual" vive en `aria-current`, no en una clase (lo actualiza `useScrollSpy`).
