@@ -48,7 +48,7 @@ $icon: 2.5rem;
       flex-shrink: 0;
       @include square($icon);
       object-fit: contain;
-      filter: grayscale(1) brightness(0.75);
+      filter: grayscale(1) brightness(var(--icon-dim)) invert(var(--icon-invert, 0));
       transition:
         filter 0.4s ease,
         transform 0.4s ease;
@@ -56,7 +56,7 @@ $icon: 2.5rem;
 
     &:hover img,
     &:focus-visible img {
-      filter: grayscale(0) brightness(1);
+      filter: grayscale(0) brightness(var(--icon-lit)) invert(var(--icon-invert, 0));
       transform: scale(1.08);
     }
   }
@@ -80,6 +80,22 @@ $icon: 2.5rem;
 
     .skill-list {
       grid-template-columns: 1fr;
+    }
+  }
+
+  @include from(lg) {
+    // `clip` y no `hidden`: al enfocar con Tab algo recortado, el navegador no desplaza el panel por dentro
+    .skill-panel {
+      overflow: clip;
+    }
+
+    // Siempre con el ancho del panel abierto (menos su relleno): así nada se reacomoda mientras se ensancha
+    .skill-body {
+      width: calc(50cqi - 3rem);
+    }
+
+    .skill-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 }
