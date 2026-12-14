@@ -79,14 +79,14 @@
   }
 
   // Menos redonda que un círculo (arriba más cuadrada, abajo redondeada). usePortraitMorph la anima entre tres
-  // formas parecidas; esta es la que ve quien no tiene animaciones. El fondo es `ink`, el mismo color que el borde
+  // formas parecidas; esta es la que ve quien no tiene animaciones. El fondo es `photo`, el mismo color que el borde
   // de la foto, para que el círculo de la foto no se note.
   .portrait-shape {
     --portrait-shape: #{$organic-shape};
     @include fill;
     overflow: hidden;
     border-radius: var(--portrait-shape);
-    background-color: token(ink);
+    background-color: token(photo);
 
     // La foto de origen ya es un círculo con la cabeza dentro: se muestra entera (si se amplía, se corta el pelo)
     img {

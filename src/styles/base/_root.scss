@@ -13,4 +13,22 @@
 
   --font-sans: #{meta.inspect($font-family)}, ui-sans-serif, system-ui, sans-serif;
   --edge: clamp(1.25rem, 3.9vw, 3.5rem); // margen de lo que va pegado al borde
+
+  // Luz de los íconos de las tecnologías: en reposo (en gris) y al pasar el cursor (a color)
+  --icon-dim: 0.75;
+  --icon-lit: 1;
+
+  color-scheme: light;
+}
+
+// El tema claro es siempre el de partida: el oscuro solo se activa con el botón del menú (src/lib/theme.ts)
+:root[data-theme="dark"] {
+  @each $name, $value in $colors-dark {
+    --color-#{$name}: #{$value};
+  }
+
+  --icon-dim: 1.45;
+  --icon-lit: 1.25;
+
+  color-scheme: dark;
 }

@@ -10,6 +10,21 @@ $colors: (
   line: #d0d9e2, // filetes
   on-ink-muted: #b2c5d7, // texto secundario sobre ink (7,4:1)
   selection: #c2c4c5, // fondo del texto seleccionado; el texto pasa a ink (7,5:1)
+  scrim: #1a3248, // velo detrás del menú y del modal
+  photo: #1a3248, // el borde de la foto del retrato: es el mismo en los dos temas
+);
+
+// Modo oscuro: el contraste opuesto con el mismo tono. Lo que era tinta pasa a papel y al revés. Solo van los
+// colores que cambian; lo demás se hereda de `$colors`.
+$colors-dark: (
+  canvas: #1a3248,
+  paper: #0f1f2e,
+  ink: #f1f5f8,
+  muted: #a9bbcd,
+  line: #2a425a,
+  on-ink-muted: #4a5f73,
+  selection: #4a5f73,
+  scrim: #050c13,
 );
 
 $radii: (

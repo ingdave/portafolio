@@ -90,7 +90,7 @@ $morph: 0.45s $ease-emphasized;
     position: fixed;
     inset: 0;
     z-index: z(overlay);
-    background: fade(ink, 35%);
+    background: fade(scrim, 35%);
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.4s ease;

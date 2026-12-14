@@ -5,6 +5,7 @@
 @use 'base/layers';
 @use 'base/fonts';
 @use 'base/root';
+@use 'base/theme';
 @use 'base/reset';
 @use 'base/global';
 @use 'base/scrollbar';
@@ -20,6 +21,7 @@
 @use 'layout/site-header';
 @use 'ui/brand-name';
 @use 'layout/morph-menu';
+@use 'ui/theme-toggle';
 @use 'sections/about-hero';
 @use 'ui/typewriter';
 @use 'ui/scroll-cue';

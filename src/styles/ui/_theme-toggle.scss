@@ -1,0 +1,44 @@
+// ThemeToggle: el botón del modo oscuro, un ícono pequeño al lado de «® David Tejada».
+@use '../abstracts' as *;
+
+$swap: 0.4s $ease-emphasized;
+
+@layer components {
+  .theme-toggle {
+    @include button-reset;
+    @include grid-center;
+    @include square(2rem); // lo que se puede pulsar es mayor que el dibujo
+    border-radius: 50%;
+
+    svg {
+      overflow: visible;
+    }
+  }
+
+  // La luna y el sol ocupan el mismo sitio: al cambiar, uno sale girando y el otro entra
+  .theme-toggle-moon,
+  .theme-toggle-sun {
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+    transition:
+      transform $swap,
+      opacity $swap;
+  }
+
+  .theme-toggle-sun {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.4);
+  }
+
+  .theme-toggle[aria-pressed='true'] {
+    .theme-toggle-moon {
+      opacity: 0;
+      transform: rotate(90deg) scale(0.4);
+    }
+
+    .theme-toggle-sun {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
