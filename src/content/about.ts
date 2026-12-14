@@ -4,7 +4,7 @@ export const ABOUT = {
   headline: ['Ingeniero', 'de Software &'],
   greeting: 'Hola, soy David.',
   summary:
-    'Materializo ideas en aplicaciones de alto impacto, acompañando todo el ciclo de desarrollo de software desde el análisis de requisitos, el diseño y su nivel arquitectónico mediante stacks tecnológicos de vanguardia, para así transformar necesidades reales en soluciones escalables, funcionales y listas para evolucionar.',
+    'Transformo necesidades reales en soluciones de software, participando en su análisis, diseño y desarrollo mediante tecnologías modernas y buenas prácticas de ingeniería, con el objetivo de construir aplicaciones funcionales, mantenibles y escalables.',
   /** Fases que se relevan bajo el botón del currículum, en este orden. */
-  phases: ['Análisis de requisitos', 'Planificación', 'Diseño', 'Implementación'],
+  phases: ['Análisis', 'Diseño', 'Planificación', 'Desarrollo', 'Implementación'],
 } as const;

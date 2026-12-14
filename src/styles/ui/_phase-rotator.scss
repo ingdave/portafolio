@@ -1,7 +1,5 @@
-// PhaseRotator: fases que se relevan bajo el botón del currículum, con la letra del título del hero.
-// El tamaño sale del ancho de la columna (cqw) dividido entre lo que mide en em la frase más larga (8,24 para
-// «Análisis de requisitos»; 8,4 deja un 2 % de aire), para que ninguna salte de línea. Si cambian las frases o la
-// fuente, hay que volver a medirlo.
+// PhaseRotator: fases que se relevan bajo el botón del currículum. La letra y el tamaño son los de `.type-phrase`
+// (shared/_typography.scss).
 @use '../abstracts' as *;
 
 @layer components {
@@ -10,9 +8,6 @@
   }
 
   .phase-list {
-    @include text(min(calc(100cqw / 8.4), 4.5rem), 1.08, -0.03em);
-    white-space: nowrap;
-
     li {
       padding-block: 0.08em;
     }

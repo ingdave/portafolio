@@ -56,9 +56,10 @@ export function AboutSection({ introReady }: { introReady: boolean }) {
         {/* El orden del marcado es el de móvil y tablet (saludo, foto, texto); en escritorio `.intro-grid` pone
             la foto en la columna derecha. */}
         <div className="page-width intro-grid">
-          <p className="intro-greeting type-heading" data-reveal>
-            {ABOUT.greeting}
-          </p>
+          {/* El envoltorio es el contenedor del que sale el tamaño de `.type-phrase`. */}
+          <div className="intro-greeting" data-reveal>
+            <p className="type-phrase">{ABOUT.greeting}</p>
+          </div>
           {/* Cuatro capas para que sus efectos no se pisen: la celda (marco del parallax), la que flota con el
               scroll, el retrato que aparece (reveal) y la forma que cambia (morph). La foto se muestra entera. */}
           <div className="intro-portrait" data-parallax-frame>

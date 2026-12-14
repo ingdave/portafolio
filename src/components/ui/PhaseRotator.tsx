@@ -8,7 +8,7 @@ export function PhaseRotator({ phases, className }: { phases: readonly string[];
     <div className={className}>
       <p className="sr-only">{phases.join(', ')}</p>
       <div className="phase-frame">
-        <ul className="phase-list" data-phase-list aria-hidden="true">
+        <ul className="phase-list type-phrase"data-phase-list aria-hidden="true">
           {phases.map((phase) => (
             <li key={phase} data-phase>
               {phase}
