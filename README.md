@@ -38,7 +38,7 @@ Además del movimiento por sección, hay botones magnéticos, aparición al hace
 |---|---|
 | Interfaz | **React 19** + **TypeScript 7** (modo estricto) |
 | Compilación | **Vite 8**; el resultado es un sitio estático (se publica en GitHub Pages) |
-| Estilos | **Tailwind CSS v4**, con los tokens de diseño en `@theme` |
+| Estilos | **SCSS**: tokens, mixins y un parcial por componente |
 | Movimiento | **GSAP** (ScrollTrigger y SplitText) con `@gsap/react`, y **Lenis** para el scroll suave |
 | Tipografía | **Inter Tight** autoalojada (dos pesos, 44 KB) |
 | Calidad | **oxlint** y `tsc`; verificación en Chrome real |

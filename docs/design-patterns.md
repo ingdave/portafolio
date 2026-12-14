@@ -6,9 +6,9 @@ Qué patrones se usan, dónde, y cuáles se evitan a propósito. El criterio: es
 
 ### Tokens + clases por rol
 ```
---color-ink (token en @theme)  →  .btn, .morph-menu, .site-footer (clases de componente)
+$colors (abstracts/_tokens)  →  --color-ink (base/_root)  →  token(ink) en .btn, .morph-menu, .site-footer
 ```
-Siete tokens de color en `@theme static`; las clases de componente los consumen con `var(--color-…)` y derivan los estados (hover, overlay, la barra de desplazamiento) con `color-mix()`. Con una paleta de un solo tono no hacen falta tokens semánticos intermedios: si algún día hay temas, se agregan entonces. Un rediseño toca los tokens y las clases, no cada componente. Ver [design-system.md](design-system.md).
+Siete colores en un mapa de Sass que se publica como custom properties; las clases de componente los piden con `token()` y derivan los estados (hover, overlay, la barra de desplazamiento) con `fade()` y `blend()`, que emiten `color-mix()`. Con una paleta de un solo tono no hacen falta tokens semánticos intermedios: si algún día hay temas, se agregan entonces. Un rediseño toca los tokens y las clases, no cada componente. Ver [design-system.md](design-system.md).
 
 ### Landing de scroll con anclas
 Una página, secciones con `id`, menú de enlaces y *scrollspy* con `IntersectionObserver`. El estado "sección actual" vive en `aria-current`, no en una clase (lo actualiza `useScrollSpy`).
@@ -50,7 +50,7 @@ Qué efectos corren según el dispositivo (`MOTION_OK`, `FINE_POINTER`, `DESKTOP
 | Microservicios | Una sola app, un solo puerto |
 | Estado global / store (Redux, etc.) | No hay estado compartido complejo; el estado vive en el componente |
 | Herencia de clases | Sin jerarquías que lo justifiquen; composición basta |
-| Frameworks CSS de componentes (Bootstrap) | Ya se migró fuera; Tailwind + tokens cubre el caso |
+| Frameworks CSS de componentes (Bootstrap) | Ya se migró fuera; SCSS con tokens y mixins cubre el caso |
 | Librerías que reemplazan el scroll nativo (ScrollSmoother) | Chocan con el menú fijo, las anclas y el scrollspy. Lenis solo suaviza la posición del scroll nativo |
 | CSS-in-JS | Duplica la fuente de tokens y suma JS al bundle |
 | Abstracciones "por si acaso" | Se generaliza al segundo caso real, no al primero |

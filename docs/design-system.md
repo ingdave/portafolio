@@ -1,6 +1,6 @@
 # Sistema de diseño
 
-Fuente de verdad en código: bloque `@theme static` de [`src/styles/globals.css`](../src/styles/globals.css). Este documento explica **para qué** sirve cada token; el CSS define **cuánto** vale.
+Fuente de verdad en código: [`src/styles/abstracts/_tokens.scss`](../src/styles/abstracts/_tokens.scss). Este documento explica **para qué** sirve cada token; el CSS define **cuánto** vale.
 
 La estructura, la tipografía a gran escala y el catálogo de movimientos se inspiran en el sitio de Patrick Tischendorf ([patricktischendorf.de](https://www.patricktischendorf.de/)), por decisión del autor. Todo el código, los textos y las imágenes son propios: del sitio de referencia no se copió ningún archivo, ni su JavaScript, ni sus imágenes, ni sus textos, ni sus analíticas.
 
@@ -64,7 +64,7 @@ El sitio de referencia usa **Artific** (Power Type Foundry), una fuente **de pag
 
 1. Compra la licencia web de Artific (peso Regular y Medium: son los únicos que se usan) y exporta los `.woff2` del subconjunto latino que incluya el proveedor.
 2. Cópialos a `src/assets/fonts/` junto con el texto de la licencia en `licenses/` (si el proveedor no pide incluirlo, guarda al menos el comprobante de compra fuera del repositorio).
-3. En `globals.css` cambia `src` y `font-family` de los dos `@font-face` y el valor de `--font-sans` en `@theme`.
+3. En `abstracts/_tokens.scss` cambia `$font-family`, y en `base/_fonts.scss` la ruta de los `.woff2`.
 4. Borra los dos archivos de Inter Tight y `licenses/inter-tight-OFL.txt`. La plantilla de precarga (`vite.config.ts`) detecta sola los `.woff2` que haya.
 5. Revisa el título del hero: Artific es más ancha que Inter Tight y `.type-display` podría necesitar un `clamp()` algo menor.
 
@@ -97,7 +97,7 @@ Las fuentes **no se piden a ningún proveedor**: ni Google Fonts, ni CDN, ni `@i
 **Cómo agregar una fuente**
 1. Conseguir el `.woff2` del subconjunto latino de una fuente cuya licencia permita redistribuirla (las de Google Fonts son SIL OFL). Los paquetes `@fontsource/<familia>` del registro público traen los archivos y la licencia: `pnpm pack @fontsource/<familia>`, extraer y copiar el archivo `files/<familia>-latin-<peso>-normal.woff2` sin instalar el paquete.
 2. Copiarlo a `src/assets/fonts/` y su `LICENSE` a `src/assets/fonts/licenses/<familia>-OFL.txt`.
-3. Declarar el `@font-face` en `globals.css` y la variable `--font-…` en `@theme`.
+3. Declarar el `@font-face` en `base/_fonts.scss` y la variable `--font-…` en `base/_root.scss`.
 4. Solo el subconjunto `latin` (cubre acentos, ñ, ¿ y ¡). Agregar `latin-ext` solo si el contenido lo necesita.
 
 **Presupuesto:** dos archivos. Antes de sumar una familia o un peso, comprueba si Inter Tight 400/500 ya resuelve ese texto. No pidas negrita (`font-bold`): no está cargada y el navegador la inventaría.
@@ -107,7 +107,7 @@ Las fuentes **no se piden a ningún proveedor**: ni Google Fonts, ni CDN, ni `@i
 - **Ancho de página:** `.page-width` (hasta 1160 px de contenido, con 20 px de margen mínimo). `--edge` es el margen de lo que va pegado al borde de la pantalla (marca, menú, botón del hero).
 - **Secciones:** `.section-pad` (64 → 128 px de relleno vertical) y `.section-head` (etiqueta pequeña con un filete debajo).
 - **Radios:** `--radius-pill` (botones y menú), `--radius-panel` (panel del modal) y `--radius-section` (de 24 a 56 px según la pantalla: las esquinas inferiores del hero y las superiores del pie, que enmarcan el contenido entre ellas). El retrato tiene su propia forma orgánica (`--portrait-shape`: arriba más cuadrada y abajo redondeada), que `usePortraitMorph` anima. No inventar radios.
-- **Espaciado:** escala de Tailwind (`gap-4`, `mt-10`, …) o los `clamp()` de las clases de arriba. Sin márgenes en `px` arbitrarios.
+- **Espaciado:** múltiplos de `0.25rem` o los `clamp()` de las clases de arriba, escritos en el parcial del componente. Sin márgenes en `px` arbitrarios.
 
 ## Movimiento
 
