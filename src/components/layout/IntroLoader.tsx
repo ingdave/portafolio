@@ -6,15 +6,18 @@ import { BrandName } from '../ui/BrandName.tsx';
 import { markIntroPlayed } from '../../lib/intro.ts';
 import { SHAPES } from '../../lib/shapes.ts';
 
-/** Inclinación de cada tarjeta de la pila, en grados. La última (la foto) queda derecha, encima de las demás. */
-const TILTS = [-9, 6, -4, 0] as const;
-const tilt = (index: number) => TILTS[index % TILTS.length];
+/** Inclinación de cada logo en la pila, en grados. La foto no usa ninguna: queda derecha, encima de los demás. */
+const TILTS = [-9, 6, -4, 8] as const;
 
-/** Dónde se asoma cada logo alrededor de la foto (izquierda, derecha y arriba), en % de su propio tamaño. */
+/**
+ * Dónde se asoma cada logo alrededor de la foto (izquierda, derecha, arriba y abajo), en % de su propio tamaño.
+ * Hay una posición por proyecto: con uno más habría que añadir la suya para que no se encimen.
+ */
 const SPREAD = [
   { xPercent: -80, yPercent: -6, rotation: -8 },
   { xPercent: 80, yPercent: -6, rotation: 8 },
   { xPercent: 0, yPercent: -80, rotation: 0 },
+  { xPercent: 0, yPercent: 80, rotation: 0 },
 ] as const;
 const SPREAD_SCALE = 0.66;
 /** Segundos que los logos se quedan a la vista antes de recogerse: es lo que más cambia la duración total. */
@@ -47,6 +50,7 @@ export function IntroLoader({ onReveal, onDone }: IntroLoaderProps) {
       const cards = gsap.utils.toArray<HTMLElement>('.loader-card', root);
       const last = cards.length - 1;
       const logos = cards.slice(0, last);
+      const tilt = (index: number) => (index === last ? 0 : TILTS[index % TILTS.length]);
       const spread = (index: number) => SPREAD[index % SPREAD.length];
       const html = document.documentElement;
       html.classList.add('is-loading');
