@@ -27,8 +27,11 @@
 
   .outline-number {
     @include text(clamp(3.5rem, 11vw, 10rem), 1);
-    color: transparent;
-    -webkit-text-stroke: 1px token(line);
+    // La fuente arma algunos dígitos (el 4) con trazos superpuestos, y el contorno dibuja también lo de dentro. El
+    // relleno del color del fondo se pinta encima y lo tapa; por eso el trazo es de 2px y se ve 1px.
+    color: token(paper);
+    -webkit-text-stroke: 2px token(muted);
+    paint-order: stroke fill;
     user-select: none;
   }
 

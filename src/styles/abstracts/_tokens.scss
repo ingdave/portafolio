@@ -6,8 +6,8 @@ $colors: (
   canvas: #ffffff, // hero, panel del modal, botón sobre fondo oscuro
   paper: #f1f5f8, // fondo de la página
   ink: #1a3248, // texto, botones, pie de página y pantalla de carga
-  muted: #4a5f73, // texto secundario (6,0:1 sobre paper)
-  line: #d0d9e2, // filetes y números en contorno
+  muted: #4a5f73, // texto secundario (6,0:1 sobre paper) y números en contorno
+  line: #d0d9e2, // filetes
   on-ink-muted: #b2c5d7, // texto secundario sobre ink (7,4:1)
   selection: #c2c4c5, // fondo del texto seleccionado; el texto pasa a ink (7,5:1)
 );
