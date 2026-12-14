@@ -77,13 +77,20 @@ export function AboutSection({ introReady }: { introReady: boolean }) {
               </div>
             </div>
           </div>
-          <div className="intro-body" data-reveal>
-            <p className="intro-summary type-lead">{ABOUT.summary}</p>
-            {/* Todavía sin enlace: cuando haya un archivo, se vuelve un <a href download>. */}
-            <button type="button" className="btn intro-cta" data-magnetic>
-              Descargar Currículum
-            </button>
-            <PhaseRotator phases={ABOUT.phases} className="intro-phases" />
+          <div className="intro-body">
+            <p className="intro-summary type-lead" data-reveal>
+              {ABOUT.summary}
+            </p>
+            {/* El reveal va en un envoltorio: en el botón pisaría el desplazamiento magnético. */}
+            <div data-reveal>
+              {/* Todavía sin enlace: cuando haya un archivo, se vuelve un <a href download>. */}
+              <button type="button" className="btn intro-cta" data-magnetic>
+                Descargar Currículum
+              </button>
+            </div>
+            <div data-reveal>
+              <PhaseRotator phases={ABOUT.phases} className="intro-phases" />
+            </div>
           </div>
         </div>
       </div>

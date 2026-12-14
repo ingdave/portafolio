@@ -15,7 +15,7 @@ export function SkillPanel({ category, index, onSelect }: SkillPanelProps) {
   const { title, techs } = category;
 
   return (
-    <article data-skill-panel className="skill-panel">
+    <article data-skill-panel data-reveal className="skill-panel">
       <p className="skill-number type-label" aria-hidden="true">
         {String(index + 1).padStart(2, '0')}
       </p>

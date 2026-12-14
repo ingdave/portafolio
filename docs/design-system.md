@@ -128,7 +128,7 @@ Todo el movimiento se hace con GSAP (y Lenis para el scroll). Reglas generales:
 | Relevo de fases | `usePhaseRotator` | Movimiento permitido (si no, se ven las cuatro en lista) | Las letras de una fase suben y se voltean y las de la siguiente entran desde abajo; en bucle y solo en pantalla |
 | Volver al inicio | `BackToTop` (CSS) | Movimiento permitido (si no, queda quieto) | Doble flecha que brinca y se enciende de abajo hacia arriba; lleva al inicio |
 | Letras magnéticas | `lib/magneticLetters` | Ratón | Las letras de las líneas fijas del título cercanas al cursor se acercan, se estiran y se inclinan |
-| Aparición al hacer scroll | `useReveal` | Movimiento permitido | Todo `[data-reveal]` sube 36 px y aparece (ScrollTrigger, una sola vez) |
+| Aparición al hacer scroll | `useReveal` | Movimiento permitido | Todo `[data-reveal]` sube 56 px y aparece; los que llegan a la vez entran en cascada. Se repite cada vez que se baja hasta él (se vuelve a esconder cuando queda del todo debajo de la ventana) |
 | Botones magnéticos | `useMagneticButtons` | Ratón | Todo `[data-magnetic]` se acerca al cursor (máx. 18 px) y vuelve con rebote |
 | Parallax del retrato | `useParallax` | Pantalla ancha y movimiento | El retrato entero flota ±10 % de su alto mientras cruza la pantalla (la foto no se amplía: se ve completa) |
 | Forma del retrato | `usePortraitMorph` | Movimiento permitido | Al llegar a la pantalla, un círculo pequeño e inclinado crece y se transforma con un rebote elástico en una forma orgánica; después cambia despacio entre tres formas (3,4 s cada una) y respira. Se pausa fuera de pantalla. Con movimiento reducido queda la forma quieta. El fondo del contenedor es `ink`, el color del borde de la foto, para que no se note su círculo |

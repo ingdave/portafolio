@@ -23,14 +23,16 @@ export function SiteFooter() {
         <p className="footer-cta-text" data-reveal>
           Construyamos soluciones tecnológicas juntos.
         </p>
-        <ExternalLink href={LINKEDIN_URL} className="btn btn--light footer-cta-button" data-magnetic>
-          Escríbeme por LinkedIn
-        </ExternalLink>
+        <div data-reveal>
+          <ExternalLink href={LINKEDIN_URL} className="btn btn--light footer-cta-button" data-magnetic>
+            Escríbeme por LinkedIn
+          </ExternalLink>
+        </div>
       </div>
 
       <div className="page-width">
-        <div className="footer-columns" data-reveal>
-          <div>
+        <div className="footer-columns">
+          <div data-reveal>
             <h3>Redes</h3>
             <ul>
               {SOCIAL_LINKS.map(({ id, label, href }) => (
@@ -42,7 +44,7 @@ export function SiteFooter() {
               ))}
             </ul>
           </div>
-          <div>
+          <div data-reveal>
             <h3>Currículum</h3>
             <ul>
               {/* Todavía sin enlace: cuando haya archivo, vuelve a ser un <ExternalLink> con su dirección en social.ts. */}
@@ -50,7 +52,7 @@ export function SiteFooter() {
             </ul>
           </div>
         </div>
-        <div className="footer-giant-wrap" aria-hidden="true">
+        <div className="footer-giant-wrap" aria-hidden="true" data-reveal>
           <p className="footer-giant">David Tejada.</p>
         </div>
         <p className="footer-legal">© {YEAR} Todos los derechos reservados.</p>
