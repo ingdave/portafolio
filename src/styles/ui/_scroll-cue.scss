@@ -1,11 +1,17 @@
-// ScrollCue: centrada abajo; el área clicable (44 × 72 px) es mayor que el dibujo (25 × 59). Con movimiento
-// permitido nace invisible y useScrollCue la hace aparecer cuando termina la pantalla de carga.
+// ScrollCue: centrada abajo, dentro de una muesca en el borde del hero; el área clicable (44 × 72 px) es mayor que
+// el dibujo (25 × 59). Con movimiento permitido la señal nace invisible y useScrollCue la hace aparecer cuando
+// termina la pantalla de carga; la muesca se ve desde el principio y brinca con ella.
 @use '../abstracts' as *;
 
 @layer components {
+  // La muesca es un trozo del color de la página que muerde el borde del hero
+  .scroll-notch {
+    @include notch(token(paper));
+  }
+
   .scroll-cue {
     position: absolute;
-    bottom: 1.75rem;
+    bottom: 0.5rem;
     left: 0;
     right: 0;
     @include grid-center;

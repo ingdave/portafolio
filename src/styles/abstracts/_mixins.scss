@@ -114,3 +114,20 @@
   font: inherit;
   cursor: pointer;
 }
+
+// ── Muesca ──
+
+/// Bulto del color de la superficie de abajo que sube hacia la de arriba, centrado en su contenedor (128 × 88,
+/// las mismas medidas que la caja). Se anima con `scale`: crece desde el borde, sin despegarse del fondo.
+@mixin notch($color) {
+  position: absolute;
+  bottom: -1px; // sin rendija con el fondo al redondear píxeles
+  left: 0;
+  right: 0;
+  width: 8rem;
+  height: 5.5rem;
+  margin-inline: auto;
+  background-color: $color;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 88'%3E%3Cpath d='M0 88C18 88 26 80 26 66V34C26 14 42 0 62 0h4c20 0 36 14 36 34v32c0 14 8 22 26 22z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  transform-origin: 50% 100%;
+}

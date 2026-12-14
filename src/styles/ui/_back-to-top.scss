@@ -1,21 +1,41 @@
-// BackToTop: centrado entre el contenido y el pie. Sube media sección para no dejar un hueco doble. El área
-// clicable (48 px) es mayor que el dibujo (25 px).
+// BackToTop: encajado en una muesca del color del pie que sobresale de su borde superior, a juego con la del hero.
+// El área clicable (48 px) es mayor que el dibujo (25 px).
 @use '../abstracts' as *;
 
 $loop: 1.8s ease-in-out infinite;
 
 @layer components {
-  .back-to-top {
+  // Sube media sección para no dejar un hueco doble. Su borde inferior es el borde superior del pie
+  .back-to-top-dock {
     position: relative;
+    height: 5.5rem;
+    margin-top: calc(-1 * clamp(2rem, 4.5vw, 4rem));
+  }
+
+  .back-to-top-notch {
+    @include notch(token(ink));
+
+    @include motion-ok {
+      animation: back-to-top-notch $loop;
+    }
+  }
+
+  .back-to-top {
+    --focus: #{token(canvas)};
+    position: absolute;
+    bottom: 1.25rem;
+    left: 0;
+    right: 0;
     @include grid-center;
     @include square(3rem);
-    margin: calc(-1 * clamp(2rem, 4.5vw, 4rem)) auto 2.5rem;
+    margin-inline: auto;
     border-radius: 50%;
-    color: token(ink);
+    color: token(canvas);
 
     svg {
       display: block;
       overflow: visible;
+      transform-origin: 50% 100%;
     }
 
     // El dibujo da un brinco y las flechas se encienden de abajo hacia arriba (la primera del SVG es la de arriba)
@@ -34,15 +54,72 @@ $loop: 1.8s ease-in-out infinite;
     }
   }
 
+  // El brinco con su rebote: se estira al subir y se aplasta al caer. La muesca va con los mismos tiempos
   @keyframes back-to-top-hop {
-    0%,
-    70%,
-    100% {
+    0% {
       translate: 0 0;
+      scale: 1;
+      animation-timing-function: ease-out;
     }
 
-    35% {
-      translate: 0 -7px;
+    20% {
+      translate: 0 -12px;
+      scale: 0.94 1.08;
+      animation-timing-function: ease-in;
+    }
+
+    40% {
+      translate: 0 0;
+      scale: 1.08 0.9;
+      animation-timing-function: ease-out;
+    }
+
+    52% {
+      translate: 0 -4px;
+      scale: 1;
+      animation-timing-function: ease-in;
+    }
+
+    64% {
+      translate: 0 0;
+      scale: 1.03 0.97;
+    }
+
+    74%,
+    100% {
+      translate: 0 0;
+      scale: 1;
+    }
+  }
+
+  @keyframes back-to-top-notch {
+    0% {
+      scale: 1;
+      animation-timing-function: ease-out;
+    }
+
+    20% {
+      scale: 0.94 1.18;
+      animation-timing-function: ease-in;
+    }
+
+    40% {
+      scale: 1.08 1;
+      animation-timing-function: ease-out;
+    }
+
+    52% {
+      scale: 1 1.05;
+      animation-timing-function: ease-in;
+    }
+
+    64% {
+      scale: 1.03 1;
+    }
+
+    74%,
+    100% {
+      scale: 1;
     }
   }
 
@@ -50,11 +127,11 @@ $loop: 1.8s ease-in-out infinite;
     0%,
     70%,
     100% {
-      opacity: 0.3;
+      opacity: 0.45;
       translate: 0 0;
     }
 
-    35% {
+    20% {
       opacity: 1;
       translate: 0 -2px;
     }
