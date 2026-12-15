@@ -8,6 +8,16 @@ La primera versión fue construida con JavaScript vanilla. Cumplía con su objet
 
 El portafolio está construido como una landing page de una sola página y cuenta con cuatro secciones: **Acerca de mí**, **Habilidades**, **Proyectos** y **Hablemos**. Todo el desarrollo corresponde al frontend. React se encarga de la interfaz y Vite de generar los archivos estáticos que posteriormente se publican en GitHub Pages. No requiere una base de datos, autenticación ni una API propia.
 
+## Proyectos
+
+<p>
+  <a href="https://ingdave.github.io/encryptmaster/">
+    <img src="src/assets/icon/favicon.svg" alt="Logo de EncryptMaster" width="160">
+  </a>
+  <br>
+  <a href="https://ingdave.github.io/encryptmaster/">EncryptMaster</a>: encriptador de textos.
+</p>
+
 ## Stack tecnológico
 
 | Capa | Tecnología |

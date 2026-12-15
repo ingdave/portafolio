@@ -1,6 +1,6 @@
 import cluckSysLogo from '../assets/projects/cluck-sys-logo.webp';
 import documapperLogo from '../assets/projects/documapper-logo.webp';
-import encryptMasterLogo from '../assets/projects/encrypt-master-logo.webp';
+import encryptMasterLogo from '../assets/icon/favicon.svg';
 import ghostNumberLogo from '../assets/projects/ghost-number-logo.webp';
 import type { TechId } from './skills.ts';
 
@@ -39,8 +39,8 @@ export const PROJECTS: readonly Project[] = [
     id: 'encrypt-master',
     name: 'EncryptMaster',
     kind: 'Encriptador de Textos',
-    url: 'https://ingdave.github.io/EncryptMaster',
-    logo: { src: encryptMasterLogo, width: 192, height: 192 },
+    url: 'https://ingdave.github.io/encryptmaster',
+    logo: { src: encryptMasterLogo, width: 331, height: 130 },
     technologies: ['html5', 'css3', 'js'],
   },
   {
