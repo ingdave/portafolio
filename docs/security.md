@@ -16,7 +16,7 @@ El portafolio es **solo frontend**: una app de React (Vite) sin base de datos, s
 
 ## Content Security Policy
 
-GitHub Pages no permite cabeceras HTTP propias, así que la CSP va en un `<meta http-equiv="Content-Security-Policy">` dentro de `index.html`. Punto de partida:
+GitHub Pages no permite cabeceras HTTP propias, así que la CSP va en un `<meta http-equiv="Content-Security-Policy">`. Lo añade el build (`contentSecurityPolicy` en `vite.config.ts`); en desarrollo no está, porque Vite mete código y estilos en línea que la política bloquearía. La política:
 
 ```
 default-src 'self';
@@ -30,10 +30,10 @@ base-uri 'self'
 ```
 
 - Vite no deja scripts en línea en el HTML construido (se confirma en el build real), así que `script-src 'self'` alcanza, sin nonce ni hashes. Si algún día aparece un script en línea, se documenta aquí la excepción y se prefiere un hash antes que `'unsafe-inline'`.
-- Las fuentes son archivos locales (`src/assets/fonts/`): no hay orígenes de Google. `img-src` es solo `'self'`: desde la Fase 7 Vite no mete imágenes en línea (`assetsInlineLimit: 0`) y el build no contiene ningún `data:image`.
+- Las fuentes son archivos locales (`src/assets/fonts/`): no hay orígenes de Google. `img-src` es solo `'self'`: desde la Fase 7 Vite no mete imágenes en línea (`assetsInlineLimit: 0`) y el build no contiene ningún `data:image`. Tampoco se escribe `data:` en el SCSS: las formas de `mask` son archivos (`src/assets/icon/notch.svg`).
 - Hoy no hay formularios ni llamadas a servicios externos: `connect-src 'self'` y `form-action 'none'`. Si se agrega uno, se suma su origen y solo ese.
 - Por `<meta>` **no funcionan** `frame-ancestors`, `report-uri` ni `sandbox`. El sitio queda sin protección contra *clickjacking* por CSP. Es una limitación aceptada de GitHub Pages: no hay sesiones ni formularios que un iframe pueda secuestrar.
-- Probada con el build real del rediseño (Fase 7), con esta política puesta como `<meta>`: carga, scroll, menú, modal, cursor, letras magnéticas y pantalla de carga, sin ninguna violación. Se mide con el evento `securitypolicyviolation` y con un control positivo (un `style` escrito como atributo sí dispara `style-src-attr`). GSAP, SplitText y Lenis solo cambian estilos desde JavaScript (`element.style`), que `style-src 'self'` permite, y el bundle no usa `eval` ni `new Function`.
+- Probada en Chrome con el build real (2026-12-14): pantalla de carga, scroll, modal, cambio de tema, menú y vista previa de proyectos, sin ninguna violación. Se mide con el evento `securitypolicyviolation` y con un control positivo (un `style` escrito como atributo sí dispara `style-src-attr`). GSAP, SplitText y Lenis solo cambian estilos desde JavaScript (`element.style`), que `style-src 'self'` permite, y el bundle no usa `eval` ni `new Function`.
 - Se ajusta por evidencia (consola del navegador), no relajando a ciegas.
 
 ## Otras cabeceras
@@ -69,6 +69,7 @@ GitHub Pages no deja configurar `X-Content-Type-Options`, `Permissions-Policy` n
 - `pnpm audit` antes de cada despliegue y tras cada actualización mayor. Un hallazgo alto o crítico bloquea el despliegue.
 - `pnpm-lock.yaml` siempre versionado; instalar en CI con `pnpm install --frozen-lockfile`.
 - Cada dependencia nueva se justifica en el commit. Menos dependencias, menos superficie.
+- En `.github/workflows/deploy.yml`, las acciones van fijadas por commit y cada job pide solo sus permisos: el que instala y compila no puede publicar.
 
 ## Contacto
 
