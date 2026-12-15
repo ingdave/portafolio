@@ -142,7 +142,7 @@ Todo el movimiento se hace con GSAP (y Lenis para el scroll). Reglas generales:
 
 | Efecto | Hook / componente | Condición | Detalle |
 |---|---|---|---|
-| Pantalla de carga | `IntroLoader` | Primera visita de la sesión, sin movimiento reducido | La pila (logos y foto) se abre alrededor de la foto, se recoge, cae y sube el telón; cada pieza hace morph entre las formas del retrato (`lib/shapes.ts`); ~3 s; bloquea el scroll mientras corre |
+| Pantalla de carga | `IntroLoader` | Primera visita de la sesión, sin movimiento reducido | La pila (logos y foto) se abre alrededor de la foto, se recoge, cae y sube el telón; la foto hace morph entre las formas del retrato (`lib/shapes.ts`) y los logos van sin fondo; ~3 s; bloquea el scroll mientras corre |
 | Cambio de tema | `lib/theme` | Movimiento permitido y View Transitions (si no, cambia de golpe) | Un fundido corto de toda la página |
 | Ícono del tema | `ThemeToggle` (CSS) y `useIconHop` | El brinco, con movimiento permitido | La luna y el sol se relevan girando; además brinca y rebota en bucle |
 | Scroll suave | `useSmoothScroll` | Movimiento permitido | Lenis (`duration 1.2`), enganchado al reloj de GSAP; resuelve las anclas `#id` |

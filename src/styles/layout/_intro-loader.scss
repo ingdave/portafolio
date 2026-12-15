@@ -19,21 +19,21 @@
     aspect-ratio: 1;
   }
 
-  // IntroLoader va cambiando la forma (src/lib/shapes.ts)
+  // Los logos van solos sobre la pantalla de carga, sin fondo ni borde
   .loader-card {
     @include fill;
-    overflow: hidden;
-    border-radius: $organic-shape;
-    background-color: token(canvas);
-    box-shadow: 0 0 0 1px token(line);
 
     img {
       @include cover;
     }
 
-    // La foto va sobre el color de la pantalla de carga, que es el del borde de su propio círculo: así no se nota
+    // Solo la foto tiene forma (IntroLoader la va cambiando, src/lib/shapes.ts). Va sobre el color de la pantalla
+    // de carga, que es el del borde de su propio círculo: así no se nota
     &:not(.loader-card--logo) {
+      overflow: hidden;
+      border-radius: $organic-shape;
       background-color: token(photo);
+      box-shadow: 0 0 0 1px token(line);
     }
   }
 

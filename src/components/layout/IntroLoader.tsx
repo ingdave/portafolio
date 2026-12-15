@@ -34,8 +34,8 @@ interface IntroLoaderProps {
 
 /**
  * Pantalla de carga de la primera visita: una pila (los logos de los proyectos y tu foto) se abre alrededor
- * de la foto, se recoge, cae y el telón oscuro sube dejando ver el hero. Cada pieza tiene una de las formas
- * orgánicas del retrato y va cambiando de una a otra (morph). Las piezas son visibles desde el primer
+ * de la foto, se recoge, cae y el telón oscuro sube dejando ver el hero. La foto tiene las formas orgánicas
+ * del retrato y va cambiando de una a otra (morph); los logos van sin fondo. Las piezas son visibles desde el primer
  * fotograma (solo se mueven y crecen, sin aparecer desde la transparencia) y la foto ni se mueve ni crece
  * al entrar: así cuenta para el LCP desde su primer pintado. Dura unos tres segundos y bloquea el scroll
  * solo mientras corre. Es decorativa: se esconde a los lectores de pantalla.
@@ -55,17 +55,15 @@ export function IntroLoader({ onReveal, onDone }: IntroLoaderProps) {
       const html = document.documentElement;
       html.classList.add('is-loading');
 
-      // Morph: cada pieza empieza en una forma distinta y pasa por las demás mientras dure la carga.
-      cards.forEach((card, index) => {
-        // Siempre una copia: GSAP escribe dentro del objeto que recibe, y estas formas las comparte el retrato.
-        const next = (step: number) => ({ ...SHAPES[(index + step) % SHAPES.length] });
-        gsap.set(card, next(0));
-        gsap
-          .timeline({ repeat: -1, defaults: { duration: MORPH, ease: 'sine.inOut' } })
-          .to(card, next(1))
-          .to(card, next(2))
-          .to(card, next(0));
-      });
+      // Morph: la foto pasa por las formas del retrato mientras dure la carga.
+      // Siempre una copia: GSAP escribe dentro del objeto que recibe, y estas formas las comparte el retrato.
+      const shape = (step: number) => ({ ...SHAPES[(last + step) % SHAPES.length] });
+      gsap.set(cards[last], shape(0));
+      gsap
+        .timeline({ repeat: -1, defaults: { duration: MORPH, ease: 'sine.inOut' } })
+        .to(cards[last], shape(1))
+        .to(cards[last], shape(2))
+        .to(cards[last], shape(0));
 
       const timeline = gsap.timeline({
         onComplete: () => {
